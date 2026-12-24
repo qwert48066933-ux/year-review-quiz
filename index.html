@@ -1,0 +1,1412 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#141E30">
+<meta name="description" content="2027 1년 복습 퀴즈 — 12월 피날레 · 1월 동파 방지부터 11월 스팀 관리까지 월별 1문항씩 총 12문항">
+<title>2027 1년 복습 퀴즈</title>
+<style>
+/*
+  Look: year-end awards finale — warm champagne ivory (#FAF8F2 ~ #F1ECE0),
+  deep midnight navy (#141E30 ~ #1F2E4A), champagne gold (#DFBD69 / #C49E47).
+  Correct: emerald #1B6B4D. Wrong: burgundy #9B2C2C on #FDF2F2.
+  Editorial vector emblem, Hahmlet display serif / Pretendard reading.
+  Single HTML file, no external assets, mobile-first 390×844, centered on desktop.
+*/
+:root{
+  --ivory:#FAF8F2;
+  --ivory-2:#F1ECE0;
+  --paper:#FFFDF8;
+  --navy:#141E30;
+  --navy-2:#1F2E4A;
+  --navy-3:#2A3B5E;
+  --navy-deep:#0C1320;
+  --gold:#DFBD69;
+  --gold-2:#C49E47;
+  --gold-hi:#F1DFAC;
+  --gold-soft:#F6EDD2;
+  --cream:#F4EFE2;
+  --ink:#18202F;
+  --muted:#5B6377;
+  --line:#DCD3BD;
+  --green:#1B6B4D;
+  --green-soft:#E8F2EC;
+  --red:#9B2C2C;
+  --red-soft:#FDF2F2;
+  --shadow:0 2px 0 rgba(20,30,48,.22), 0 8px 18px rgba(20,30,48,.08);
+  --shadow-lg:0 4px 0 rgba(20,30,48,.28), 0 16px 26px rgba(20,30,48,.16);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;}
+html{background:#E8E1D2;}
+body{
+  min-height:100vh; min-height:100dvh;
+  color:var(--ink);
+  font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;
+  background:#E8E1D2;
+  overflow-x:hidden;
+  -webkit-text-size-adjust:100%;
+}
+button{font-family:inherit;color:inherit;cursor:pointer;}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #2E77B5;outline-offset:2px;}
+[hidden]{display:none !important;}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+
+#app{
+  position:relative; width:100%; max-width:540px; margin:0 auto;
+  min-height:100vh; min-height:100dvh;
+  background:linear-gradient(180deg, #FAF8F2 0%, #F4EFE3 55%, #F1ECE0 100%);
+}
+@media (min-width:620px){
+  #app{border-left:2px solid var(--navy); border-right:2px solid var(--navy); box-shadow:0 0 60px rgba(20,30,48,.22);}
+}
+.screen{display:none;}
+.screen.active{display:block; animation:fadeUp .3s ease both;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px);} to{opacity:1;transform:none;}}
+@keyframes fadeIn{from{opacity:0;} to{opacity:1;}}
+@keyframes shimmer{0%{transform:translateX(-120%) rotate(18deg);} 100%{transform:translateX(240%) rotate(18deg);}}
+
+/* ---------- shared bits ---------- */
+.logo{
+  display:inline-block; font-weight:900; font-size:10.5px; line-height:1; letter-spacing:.08em;
+  color:var(--gold); background:var(--navy); border:1.8px solid var(--navy-deep); border-radius:8px;
+  padding:5px 9px 4px; box-shadow:0 2px 0 rgba(12,19,32,.28); white-space:nowrap;
+}
+.tag{
+  display:inline-block; font-weight:800; font-size:11.5px; line-height:1.1;
+  color:var(--navy); background:var(--paper); border:1.8px solid var(--navy); border-radius:999px;
+  padding:5px 10px 4px; box-shadow:0 2px 0 rgba(20,30,48,.22); white-space:nowrap;
+}
+.btn{
+  border:2.2px solid var(--navy); border-radius:16px; background:var(--paper);
+  font-weight:800; font-size:15px; min-height:44px; padding:10px 16px;
+  display:inline-flex; align-items:center; justify-content:center; gap:7px;
+  box-shadow:var(--shadow); transition:transform .08s ease, box-shadow .08s ease, background .12s ease;
+}
+.btn:active{transform:translateY(3px); box-shadow:none;}
+.btn-primary{background:linear-gradient(135deg,var(--navy-2) 0%, var(--navy) 62%, var(--navy-deep) 100%); color:var(--ivory);}
+.btn-primary:hover{filter:brightness(1.12);}
+.btn-xl{
+  width:100%; min-height:62px; font-size:21px; margin-top:14px;
+  border-width:2.6px; border-radius:18px; box-shadow:var(--shadow-lg);
+  font-family:'Hahmlet','Pretendard',serif; font-weight:800;
+}
+.btn-xl:active{transform:translateY(4px); box-shadow:0 1px 0 rgba(12,19,32,.3);}
+.btn-text{
+  display:block; margin:8px auto 0; background:none; border:none; padding:10px 12px; min-height:44px;
+  font-size:13px; font-weight:800; color:var(--muted); text-decoration:underline;
+}
+
+/* =========================================================
+   START SCREEN
+   ========================================================= */
+#screenStart{
+  padding:calc(10px + env(safe-area-inset-top)) 16px calc(10px + env(safe-area-inset-bottom));
+  min-height:100vh; min-height:100dvh;
+  flex-direction:column;
+}
+#screenStart.active{display:flex;}
+.st-main{display:flex; flex-direction:column; margin:auto 0; min-width:0;}
+.st-top{display:flex; justify-content:space-between; align-items:center; gap:8px;}
+.finale-pill{
+  display:inline-flex; align-items:center; gap:5px; font-size:11.5px; font-weight:900; line-height:1;
+  color:var(--navy); background:linear-gradient(180deg, #F8E9BA 0%, var(--gold) 100%);
+  border:1.8px solid var(--navy); border-radius:999px; padding:6px 10px 5px 8px;
+  box-shadow:0 2px 0 rgba(20,30,48,.28); white-space:nowrap;
+}
+.finale-pill svg{width:12px; height:12px; display:block; flex:0 0 12px;}
+
+.hero-card{
+  position:relative; margin-top:11px; border:2.4px solid var(--navy-deep); border-radius:24px; overflow:hidden;
+  background:var(--navy);
+  box-shadow:0 4px 0 var(--navy-deep), 0 16px 28px rgba(20,30,48,.24), inset 0 0 0 1.5px rgba(223,189,105,.35);
+}
+.hero-svg{position:relative; display:block; width:100%; height:auto;}
+
+.hero-title{margin:14px 0 0; text-align:center;}
+.title-main{
+  display:block; font-family:'Hahmlet','Pretendard',serif; font-weight:800;
+  font-size:clamp(26px, 7.6vw, 35px); line-height:1.14; color:var(--navy); letter-spacing:-.025em;
+  word-break:keep-all;
+}
+.title-main em{
+  font-style:normal; display:inline-block; color:var(--paper); background:var(--navy);
+  padding:0 9px 2px; border-radius:10px; box-shadow:inset 0 -3px 0 var(--gold); transform:rotate(-1deg); margin:0 1px;
+}
+.hero-sub{
+  margin:8px 0 0; text-align:center; font-size:13.8px; font-weight:800; color:#47506A;
+  letter-spacing:-.01em; word-break:keep-all;
+}
+
+.pills{display:flex; justify-content:center; gap:6px; flex-wrap:wrap; margin-top:11px;}
+.pill{
+  display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:800; color:var(--navy);
+  background:var(--paper); border:1.6px solid var(--navy); border-radius:999px; padding:6px 10px 5px; line-height:1.1;
+  box-shadow:0 2px 0 rgba(20,30,48,.2); white-space:nowrap;
+}
+.pill i{width:5px; height:5px; border-radius:50%; background:var(--gold-2); display:block; flex:0 0 5px;}
+.pill-gold{background:var(--gold-soft);}
+
+.btn-start{
+  margin-top:14px; width:100%; min-height:78px; border:2.6px solid var(--navy-deep); border-radius:22px;
+  background:linear-gradient(135deg, #26385A 0%, var(--navy) 58%, #0D1524 100%);
+  color:var(--ivory);
+  box-shadow:0 5px 0 var(--navy-deep), 0 14px 24px rgba(20,30,48,.28), inset 0 0 0 1.4px rgba(223,189,105,.5);
+  display:flex; align-items:center; justify-content:center; gap:12px;
+  padding:10px 16px; position:relative; overflow:hidden;
+  transition:transform .08s ease, box-shadow .08s ease;
+}
+.btn-start::after{
+  content:''; position:absolute; top:-30%; left:0; width:34px; height:160%;
+  background:linear-gradient(90deg, transparent, rgba(255,255,255,.22), transparent);
+  animation:shimmer 3.2s ease-in-out infinite; pointer-events:none;
+}
+.btn-start:active{transform:translateY(4px); box-shadow:0 1px 0 var(--navy-deep);}
+.btn-start .start-ico{width:48px; height:48px; flex:0 0 48px; display:block;}
+.btn-start .start-ico svg{width:100%; height:100%; display:block;}
+.btn-start .bt{display:flex; flex-direction:column; align-items:flex-start; gap:3px; text-align:left;}
+.btn-start .bt b{font-family:'Hahmlet','Pretendard',serif; font-weight:800; font-size:25px; line-height:1.05; letter-spacing:-.01em; color:#FBF7EA;}
+.btn-start .bt span{font-size:12px; font-weight:800; color:#D9C68A;}
+.btn-start .arrow{margin-left:auto; font-size:24px; font-weight:900; color:var(--gold); line-height:1;}
+
+.btn-summary{
+  margin-top:10px; width:100%; min-height:52px; border:2px solid var(--navy); border-radius:16px;
+  background:var(--paper); box-shadow:0 3px 0 rgba(20,30,48,.24);
+  font-size:14.5px; font-weight:800; color:var(--navy);
+  display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:9px 12px;
+  transition:transform .08s ease, box-shadow .08s ease, background .12s ease;
+}
+.btn-summary:hover{background:var(--gold-soft);}
+.btn-summary:active{transform:translateY(3px); box-shadow:none;}
+.btn-summary svg{width:19px; height:19px; flex:0 0 19px; display:block;}
+.btn-summary .cnt{font-size:10.5px; font-weight:900; color:var(--navy); background:var(--gold); border:1.4px solid var(--navy); border-radius:999px; padding:2px 6px 1px;}
+
+.st-foot{padding-top:10px; text-align:center;}
+#startBestWrap{text-align:center;}
+.best-chip{
+  display:inline-flex; align-items:center; gap:6px; margin:0 0 6px; padding:5px 12px; border-radius:999px;
+  background:var(--navy); border:1.6px solid var(--navy-deep); box-shadow:0 2px 0 rgba(12,19,32,.25);
+  font-size:11.5px; font-weight:800; color:#E9E2D0;
+}
+.best-chip b{font-family:'Hahmlet','Pretendard',serif; font-weight:800; font-size:13.5px; color:var(--gold);}
+.foot{margin:0; font-size:10.8px; font-weight:700; color:var(--muted); line-height:1.5; word-break:keep-all;}
+
+/* =========================================================
+   GAME SCREEN
+   ========================================================= */
+#screenGame{padding:0 12px calc(22px + env(safe-area-inset-bottom));}
+.hud{
+  position:sticky; top:0; z-index:30; margin:0 -12px;
+  padding:calc(8px + env(safe-area-inset-top)) 12px 6px;
+  background:linear-gradient(to bottom, rgba(250,248,242,.98) 86%, rgba(250,248,242,0));
+}
+.hud-inner{
+  background:var(--paper); border:2.2px solid var(--navy); border-radius:16px;
+  box-shadow:var(--shadow); padding:6px 9px 8px; display:flex; flex-direction:column; gap:6px;
+}
+.hud-top{display:flex; align-items:center; gap:5px; min-width:0;}
+.hud-top .logo{font-size:9px; padding:4px 7px 3px; border-width:1.6px; flex:0 0 auto;}
+.round-chip{
+  font-family:'Hahmlet','Pretendard',serif; font-weight:800; font-size:13.5px; line-height:1; flex:0 0 auto;
+  background:var(--gold-soft); border:1.8px solid var(--navy); border-radius:9px;
+  padding:5px 8px 4px; white-space:nowrap; color:var(--navy);
+}
+.round-chip b{color:var(--red);}
+.timer{
+  margin-left:auto; display:flex; align-items:center; justify-content:center; gap:4px;
+  background:var(--navy); border:1.8px solid var(--navy-deep); border-radius:999px;
+  padding:3px 8px 3px 6px; font-family:'JetBrains Mono','Pretendard',monospace;
+  font-weight:800; font-size:12.5px; line-height:1.1; white-space:nowrap; color:var(--gold-hi);
+}
+.timer svg{width:14px; height:14px; display:block; flex:0 0 14px;}
+.hud-btn{
+  flex:0 0 auto; min-width:44px; min-height:44px; padding:0 9px;
+  display:inline-flex; align-items:center; justify-content:center; gap:4px;
+  background:var(--paper); border:1.8px solid var(--navy); border-radius:12px;
+  box-shadow:0 2px 0 rgba(20,30,48,.22); font-size:12px; font-weight:800; line-height:1; color:var(--navy);
+}
+.hud-btn:active{transform:translateY(2px); box-shadow:none;}
+.hud-btn svg{width:15px; height:15px; display:block;}
+.gauge-wrap{display:flex; align-items:center; gap:8px;}
+.gauge-bar{flex:1 1 auto; min-width:0; height:10px; border:1.8px solid var(--navy); border-radius:999px; background:var(--cream); overflow:hidden;}
+.gauge-bar i{
+  display:block; height:100%; width:0%; background:linear-gradient(90deg, var(--gold-2), var(--gold));
+  border-right:1.5px solid var(--navy); border-radius:999px 0 0 999px;
+  transition:width .35s cubic-bezier(.34,1.56,.64,1);
+}
+.gauge-score{flex:0 0 auto; font-size:11px; font-weight:800; color:var(--muted); white-space:nowrap;}
+.gauge-score b{font-family:'JetBrains Mono','Pretendard',monospace; color:var(--navy); font-size:11.5px;}
+
+.play{display:flex; flex-direction:column; gap:10px; padding-top:10px; min-width:0;}
+.q-card{
+  position:relative; background:var(--paper); border:2.2px solid var(--navy); border-radius:20px;
+  box-shadow:0 4px 0 rgba(20,30,48,.22), 0 12px 20px rgba(20,30,48,.08);
+  padding:13px 14px 16px; overflow:hidden;
+}
+.q-card::after{
+  content:''; position:absolute; right:-30px; top:-30px; width:92px; height:92px; border-radius:50%;
+  background:radial-gradient(circle, rgba(223,189,105,.55) 0%, rgba(223,189,105,0) 70%); pointer-events:none;
+}
+.q-meta{position:relative; display:flex; align-items:center; gap:5px; flex-wrap:wrap; margin-bottom:9px;}
+.month-badge{
+  display:inline-flex; align-items:center; gap:4px; font-family:'Hahmlet','Pretendard',serif; font-weight:800;
+  font-size:12.5px; line-height:1.1; color:var(--navy);
+  background:linear-gradient(180deg, #F8E9BA 0%, var(--gold) 100%);
+  border:1.6px solid var(--navy); border-radius:8px; padding:5px 9px 4px;
+  box-shadow:0 2px 0 rgba(20,30,48,.25); white-space:nowrap;
+}
+.tag-type{background:var(--navy); color:var(--gold); border-color:var(--navy-deep); font-size:11px; padding:4px 8px 3px;}
+.q-text{position:relative; margin:0; font-size:18px; font-weight:800; line-height:1.47; letter-spacing:-.015em; word-break:keep-all; color:var(--ink);}
+
+.options{display:flex; flex-direction:column; gap:8px;}
+.options.ox{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+.opt{
+  position:relative; width:100%; min-height:56px; display:flex; align-items:center; gap:10px; text-align:left;
+  background:var(--paper); color:var(--ink); border:2.2px solid var(--navy); border-radius:16px;
+  box-shadow:var(--shadow); padding:9px 12px 9px 10px; font-size:14.2px; font-weight:700;
+  line-height:1.4; letter-spacing:-.01em; word-break:keep-all;
+  transition:transform .07s ease, box-shadow .07s ease, background .12s ease, border-color .12s ease;
+}
+.opt:hover:not(:disabled){background:var(--gold-soft);}
+.opt:active:not(:disabled){transform:translateY(3px); box-shadow:none;}
+.opt:disabled{cursor:default;}
+.opt-num{
+  flex:0 0 28px; width:28px; height:28px; border-radius:50%; background:var(--navy); color:var(--gold);
+  border:1.8px solid var(--navy-deep); display:grid; place-items:center;
+  font-family:'Hahmlet','Pretendard',serif; font-weight:800; font-size:13.5px; line-height:1;
+}
+.opt-txt{flex:1 1 auto; min-width:0;}
+.opt.correct{background:var(--green-soft); border-color:var(--green); box-shadow:0 3px 0 var(--green);}
+.opt.correct .opt-num{background:var(--green); color:#fff; border-color:var(--green);}
+.opt.wrong{background:var(--red-soft); border-color:var(--red); box-shadow:0 3px 0 var(--red);}
+.opt.wrong .opt-num{background:var(--red); color:#fff; border-color:var(--red);}
+.opt.dim{opacity:.5;}
+.opt-flag{
+  flex:0 0 auto; font-size:10px; font-weight:900; line-height:1; padding:4px 6px 3px;
+  border-radius:6px; color:#fff; background:var(--green); white-space:nowrap;
+}
+.opt-flag.mine{background:#7A2020;}
+
+.opt-ox{min-height:110px; flex-direction:column; justify-content:center; align-items:center; gap:8px; text-align:center; padding:12px 8px;}
+.opt-ox .ox-mark{
+  width:48px; height:48px; border-radius:50%; border:2.6px solid var(--navy); background:var(--paper);
+  display:grid; place-items:center; font-family:'Hahmlet','Pretendard',serif; font-weight:800; font-size:24px; line-height:1;
+}
+.opt-ox[data-mark="O"] .ox-mark{color:var(--green);}
+.opt-ox[data-mark="X"] .ox-mark{color:var(--red);}
+.opt-ox .ox-label{font-size:14px; font-weight:800;}
+.opt-ox .opt-flag{position:absolute; top:7px; right:7px;}
+.opt-ox.correct .ox-mark{background:var(--green); color:#fff; border-color:var(--green);}
+.opt-ox.wrong .ox-mark{background:var(--red); color:#fff; border-color:var(--red);}
+
+/* feedback */
+.feedback{
+  background:var(--paper); border:2.2px solid var(--navy); border-radius:18px; box-shadow:0 4px 0 rgba(20,30,48,.22);
+  padding:12px; display:flex; flex-direction:column; gap:8px; animation:fadeUp .26s ease both;
+  scroll-margin-top:118px;
+}
+.fb-head{display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
+.fb-badge{
+  display:inline-flex; align-items:center; gap:6px; font-family:'Hahmlet','Pretendard',serif; font-weight:800;
+  font-size:16px; line-height:1.1; border:1.8px solid var(--navy); border-radius:999px;
+  padding:6px 12px 5px; box-shadow:0 2px 0 rgba(20,30,48,.22);
+}
+.fb-badge svg{width:16px; height:16px; display:block; flex:0 0 16px;}
+.fb-badge.ok{background:var(--green-soft); color:var(--green);}
+.fb-badge.miss{background:var(--red-soft); color:#7A2020;}
+.fb-note{margin-left:auto; font-size:11px; font-weight:800; color:var(--muted); white-space:nowrap;}
+.fb-row{background:var(--cream); border:1.6px solid #DDD2B5; border-radius:12px; padding:8px 10px;}
+.fb-row .lab{
+  display:inline-block; font-size:10px; font-weight:900; line-height:1.2; border-radius:6px;
+  padding:2px 6px; margin-bottom:4px; background:var(--gold); color:var(--navy); border:1.4px solid var(--navy);
+}
+.fb-row p{margin:0; font-size:13px; font-weight:700; line-height:1.48; word-break:keep-all; color:#2A3346;}
+.fb-row.ev{background:var(--gold-soft); border-color:#DCC689;}
+.fb-row.ev .lab{background:var(--navy); color:var(--gold); border-color:var(--navy-deep);}
+.fb-row.ca{background:var(--cream);}
+.fb-row.ca .lab{background:#E7D3A2;}
+.fb-row.tip{background:var(--green-soft); border-color:#BFDCCB;}
+.fb-row.tip .lab{background:var(--green); color:#fff; border-color:var(--green);}
+.fb-row.answer{background:var(--green-soft); border-color:var(--green);}
+.fb-row.answer .lab{background:var(--green); color:#fff; border-color:var(--green);}
+.fb-row.answer p{font-weight:800; color:var(--ink);}
+.fb-row.picked{background:var(--red-soft); border-color:#D9A3A3;}
+.fb-row.picked .lab{background:#7A2020; color:#fff; border-color:#7A2020;}
+.fb-row .note{margin-top:4px; font-size:12px; font-weight:800; color:#7A2020; line-height:1.4; word-break:keep-all;}
+/* why-wrong card (top of feedback on a miss) */
+.why-card{
+  background:#FDF2F2; border:2.2px solid var(--red); border-radius:14px; box-shadow:0 3px 0 var(--red);
+  padding:10px 11px 11px; display:flex; flex-direction:column; gap:6px;
+}
+.why-head{display:flex; align-items:center; gap:6px; flex-wrap:wrap;}
+.why-badge{
+  display:inline-flex; align-items:center; gap:5px; font-family:'Hahmlet','Pretendard',serif; font-weight:800;
+  font-size:15.5px; line-height:1.1; color:#fff; background:var(--red); border:1.8px solid #5E1717;
+  border-radius:999px; padding:5px 11px 4px 9px; box-shadow:0 2px 0 #5E1717; white-space:nowrap;
+}
+.why-badge svg{width:14px; height:14px; display:block; flex:0 0 14px;}
+.why-picked{
+  margin:0; display:flex; align-items:flex-start; gap:6px; flex-wrap:wrap; background:#fff;
+  border:1.6px solid #D9A3A3; border-radius:10px; padding:6px 8px;
+  font-size:12.8px; font-weight:800; line-height:1.42; color:#5E1717; word-break:keep-all;
+}
+.why-picked .lab{flex:0 0 auto; font-size:10px; font-weight:900; line-height:1.2; border-radius:5px; padding:2px 5px; background:#7A2020; color:#fff; margin-top:1px;}
+.why-picked .xmark{flex:0 0 auto; font-weight:900; color:var(--red); margin-top:1px;}
+.why-picked span:last-child{flex:1 1 140px; min-width:0;}
+.why-text{margin:0; font-size:13.2px; font-weight:700; line-height:1.52; color:#3A1515; word-break:keep-all;}
+.why-text b{font-weight:900; color:#5E1717;}
+/* other-options toggle (shown on a correct answer) */
+.why-toggle{
+  width:100%; min-height:46px; display:flex; align-items:center; gap:7px; text-align:left;
+  background:var(--paper); border:2px dashed var(--gold-2); border-radius:12px; padding:8px 10px;
+  font-family:'Hahmlet','Pretendard',serif; font-weight:800; font-size:14px; line-height:1.15; color:var(--navy);
+  transition:transform .08s ease, background .12s ease;
+}
+.why-toggle:hover{background:var(--gold-soft);}
+.why-toggle:active{transform:translateY(2px);}
+.why-toggle .cnt{
+  font-family:'Pretendard',sans-serif; font-size:10.5px; font-weight:900; color:var(--navy);
+  background:var(--gold-soft); border:1.4px solid var(--gold-2); border-radius:999px; padding:2px 6px 1px; white-space:nowrap;
+}
+.why-toggle .caret{margin-left:auto; font-size:11px; line-height:1; transition:transform .15s ease;}
+.why-toggle[aria-expanded="true"] .caret{transform:rotate(180deg);}
+.alt-panel{display:flex; flex-direction:column; gap:6px; animation:fadeUp .2s ease both;}
+.alt-item{background:var(--cream); border:1.6px solid #DDD2B5; border-radius:11px; padding:7px 9px;}
+.alt-opt{margin:0; display:flex; align-items:flex-start; gap:6px; font-size:12.6px; font-weight:800; line-height:1.4; color:#2A3346; word-break:keep-all;}
+.alt-opt .num{
+  flex:0 0 20px; width:20px; height:20px; border-radius:50%; background:var(--gold-soft); border:1.4px solid var(--navy);
+  display:grid; place-items:center; font-family:'Hahmlet','Pretendard',serif; font-weight:800; font-size:11px; line-height:1;
+}
+.alt-opt span:last-child{flex:1 1 auto; min-width:0;}
+.alt-why{margin:4px 0 0 26px; font-size:12.3px; font-weight:700; line-height:1.48; color:#7A2424; word-break:keep-all;}
+.alt-why b{font-weight:900; color:#5E1717;}
+.btn-next{width:100%; min-height:54px; font-size:18px; margin-top:2px; border-width:2.6px; border-radius:16px; box-shadow:0 4px 0 rgba(12,19,32,.3);}
+.btn-next:active{transform:translateY(3px); box-shadow:0 1px 0 rgba(12,19,32,.3);}
+
+/* =========================================================
+   RESULT SCREEN
+   ========================================================= */
+#screenResult{padding:calc(12px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));}
+.res-top{display:flex; justify-content:center; align-items:center; gap:6px; flex-wrap:wrap;}
+.medal{position:relative; width:168px; height:168px; margin:8px auto 0;}
+.medal svg{width:100%; height:100%; display:block;}
+.medal-score{
+  position:absolute; left:0; right:0; top:44%; transform:translateY(-50%);
+  display:flex; align-items:baseline; justify-content:center; gap:2px; pointer-events:none;
+}
+.medal-score b{font-family:'Bodoni Moda','Hahmlet',serif; font-weight:800; font-size:46px; line-height:1; color:var(--navy);}
+.medal-score b.long{font-size:34px; letter-spacing:-.5px;}
+.medal-score span{font-size:13px; font-weight:900; color:var(--navy);}
+.res-cap{margin:4px 0 0; text-align:center; font-size:11.5px; font-weight:900; color:var(--muted); letter-spacing:.08em;}
+.res-rank{margin:2px 0 0; text-align:center; font-family:'Hahmlet','Pretendard',serif; font-weight:800; font-size:30px; line-height:1.15; letter-spacing:-.01em; color:var(--navy);}
+.res-line{margin:6px 0 0; text-align:center; font-size:13.3px; font-weight:700; color:#3D465C; line-height:1.45; word-break:keep-all;}
+.res-best{margin:7px 0 0; text-align:center; font-size:12.3px; font-weight:800; color:var(--muted);}
+.res-best.new{color:var(--navy);}
+.new-badge{
+  display:inline-block; margin-left:5px; font-size:9.5px; font-weight:900; letter-spacing:.04em;
+  color:var(--navy); background:var(--gold); border:1.4px solid var(--navy); border-radius:999px;
+  padding:2px 6px 1px; transform:translateY(-1px);
+}
+
+/* completion award badge card */
+.award-card{
+  position:relative; margin-top:14px; border:2.4px solid var(--navy-deep); border-radius:20px; overflow:hidden;
+  background:linear-gradient(135deg, #243656 0%, var(--navy) 55%, #0B1220 100%);
+  color:var(--ivory); box-shadow:0 5px 0 var(--navy-deep), 0 16px 26px rgba(20,30,48,.22);
+  padding:16px 14px 15px; text-align:center;
+}
+.award-card::before{
+  content:''; position:absolute; inset:7px; border:1.2px solid rgba(223,189,105,.7); border-radius:14px; pointer-events:none;
+}
+.award-card::after{
+  content:''; position:absolute; inset:11px; border:1px solid rgba(223,189,105,.28); border-radius:11px; pointer-events:none;
+}
+.aw-stars{position:relative; display:flex; justify-content:center; gap:4px; margin-bottom:7px;}
+.aw-star svg{width:17px; height:17px; display:block;}
+.aw-star.off svg path{fill:none; stroke:var(--gold); stroke-width:1.6; opacity:.55;}
+.award-kicker{position:relative; font-size:10.5px; font-weight:900; letter-spacing:.12em; color:var(--gold); margin:0;}
+.award-title{position:relative; margin:6px 0 0; font-family:'Hahmlet','Pretendard',serif; font-weight:800; font-size:22px; line-height:1.28; color:#FBF7EA; word-break:keep-all;}
+.award-title b{color:var(--gold); font-weight:800;}
+.award-sub{position:relative; margin:7px 0 0; font-size:12px; font-weight:800; color:#D9C68A; word-break:keep-all;}
+.award-grade{
+  position:relative; display:inline-flex; align-items:center; gap:5px; margin-top:10px;
+  font-family:'Hahmlet','Pretendard',serif; font-weight:800; font-size:14px; line-height:1;
+  color:var(--navy); background:linear-gradient(180deg,#F8E9BA,var(--gold)); border:1.6px solid var(--navy-deep);
+  border-radius:999px; padding:6px 14px 5px; box-shadow:0 2px 0 rgba(0,0,0,.35);
+}
+
+.card{
+  background:var(--paper); border:2.2px solid var(--navy); border-radius:18px; box-shadow:var(--shadow);
+  padding:11px 12px;
+}
+.sum-card{margin-top:12px;}
+.card-head{display:flex; align-items:baseline; justify-content:space-between; margin-bottom:8px;}
+.card-head h2{margin:0; font-family:'Hahmlet','Pretendard',serif; font-weight:800; font-size:16.5px; color:var(--navy);}
+.card-head span{font-family:'Hahmlet','Pretendard',serif; font-weight:800; font-size:13px; color:#8A6D24;}
+.sum-grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:7px;}
+.sum-cell{
+  display:flex; flex-direction:column; align-items:center; gap:3px;
+  background:var(--cream); border:1.6px solid var(--line); border-radius:12px; padding:8px 4px 7px;
+}
+.sum-cell.ok{background:var(--gold-soft); border-color:var(--gold-2);}
+.sum-label{font-size:10.5px; font-weight:800; line-height:1.15; color:var(--muted); text-align:center;}
+.sum-val{font-family:'Hahmlet','Pretendard',serif; font-weight:800; font-size:18px; line-height:1.1; color:var(--navy); white-space:nowrap;}
+.sum-val small{font-family:'Pretendard',sans-serif; font-size:10.5px; font-weight:800; color:var(--muted);}
+.sec-title{margin:16px 2px 8px; font-family:'Hahmlet','Pretendard',serif; font-weight:800; font-size:18px; line-height:1.15; color:var(--navy);}
+.review-list{display:flex; flex-direction:column; gap:9px;}
+.rev-card{background:var(--paper); border:2.2px solid var(--navy); border-radius:16px; box-shadow:var(--shadow); padding:10px 12px;}
+.rev-top{display:flex; align-items:center; gap:5px; margin-bottom:6px; flex-wrap:wrap;}
+.rev-num{font-family:'Hahmlet','Pretendard',serif; font-weight:800; font-size:12px; line-height:1.2; background:var(--navy); color:var(--gold); border-radius:7px; padding:3px 7px 2px;}
+.rev-month{font-family:'Hahmlet','Pretendard',serif; font-weight:800; font-size:12px; line-height:1.1; color:var(--navy); background:var(--gold-soft); border:1.4px solid var(--gold-2); border-radius:999px; padding:3px 8px 2px;}
+.rev-tag{font-family:'Hahmlet','Pretendard',serif; font-size:11.5px; color:#8A6D24; line-height:1.2;}
+.rev-quote{margin:0 0 7px; font-size:13.3px; font-weight:800; line-height:1.42; word-break:keep-all;}
+.rev-row{background:var(--cream); border:1.6px solid var(--line); border-radius:11px; padding:7px 9px; margin-top:6px;}
+.rev-row .lab{display:inline-block; font-size:10px; font-weight:900; line-height:1.2; border-radius:6px; padding:2px 6px; margin-bottom:3px; background:var(--gold); color:var(--navy); border:1.4px solid var(--navy);}
+.rev-row p{margin:0; font-size:12.6px; font-weight:700; line-height:1.44; word-break:keep-all; color:#2A3346;}
+.rev-row.answer{background:var(--green-soft); border-color:var(--green);}
+.rev-row.answer .lab{background:var(--green); color:#fff; border-color:var(--green);}
+.rev-row.answer p{font-weight:800; color:var(--ink);}
+.rev-row.picked{background:var(--red-soft); border-color:#D9A3A3;}
+.rev-row.picked .lab{background:#7A2020; color:#fff; border-color:#7A2020;}
+.rev-row.ev{background:var(--gold-soft); border-color:#DCC689;}
+.rev-row.ev .lab{background:var(--navy); color:var(--gold); border-color:var(--navy-deep);}
+.rev-row.ca .lab{background:#E7D3A2;}
+.rev-row.tip{background:var(--green-soft); border-color:#BFDCCB;}
+.rev-row.tip .lab{background:var(--green); color:#fff; border-color:var(--green);}
+.rev-why{background:#FDF2F2; border:2px solid var(--red); border-radius:11px; padding:7px 9px 8px; margin-top:6px;}
+.rev-why .why-badge{font-size:13px; padding:4px 9px 3px 7px; box-shadow:0 2px 0 #5E1717;}
+.rev-why .why-badge svg{width:12px; height:12px; flex:0 0 12px;}
+.rev-why p{margin:5px 0 0; font-size:12.6px; font-weight:700; line-height:1.48; color:#3A1515; word-break:keep-all;}
+.rev-why p b{font-weight:900; color:#5E1717;}
+.rev-perfect{
+  background:var(--paper); border:2.2px solid var(--navy); border-radius:16px; box-shadow:var(--shadow);
+  padding:14px 12px; text-align:center; font-size:13.3px; font-weight:800; line-height:1.45; word-break:keep-all;
+}
+.rev-perfect b{font-family:'Hahmlet','Pretendard',serif; font-weight:800; font-size:18px; display:block; margin-bottom:3px; color:var(--navy);}
+
+/* =========================================================
+   SHEET (2027 1년 핵심 요약 카드)
+   ========================================================= */
+.sheet-backdrop{
+  position:fixed; inset:0; z-index:100; background:rgba(10,16,28,.68);
+  display:flex; align-items:flex-end; justify-content:center; animation:fadeIn .18s ease both;
+}
+.sheet{
+  width:100%; max-width:540px; max-height:92vh; max-height:92dvh;
+  background:var(--ivory-2); border:2.6px solid var(--navy); border-bottom:none; border-radius:26px 26px 0 0;
+  box-shadow:0 -10px 30px rgba(0,0,0,.28); display:flex; flex-direction:column; overflow:hidden;
+  animation:sheetUp .28s cubic-bezier(.22,1,.36,1) both;
+}
+@keyframes sheetUp{from{transform:translateY(26px); opacity:.5;} to{transform:none; opacity:1;}}
+.sheet-grab{width:44px; height:5px; border-radius:999px; background:#C4B999; margin:8px auto 2px; flex:0 0 auto;}
+.sheet-head{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:2px 14px 6px; flex:0 0 auto;}
+.sheet-head h2{margin:0; font-family:'Hahmlet','Pretendard',serif; font-weight:800; font-size:20px; line-height:1.15; color:var(--navy);}
+.sheet-close{
+  flex:0 0 44px; width:44px; height:44px; border:2.2px solid var(--navy); border-radius:50%;
+  background:var(--paper); box-shadow:0 2px 0 rgba(20,30,48,.22); display:grid; place-items:center; padding:0;
+}
+.sheet-close:active{transform:translateY(2px); box-shadow:none;}
+.sheet-close svg{width:18px; height:18px; display:block;}
+.sheet-body{
+  overflow-y:auto; -webkit-overflow-scrolling:touch; padding:2px 14px calc(22px + env(safe-area-inset-bottom));
+  flex:1 1 auto; overscroll-behavior:contain;
+}
+.sheet-lead{margin:2px 2px 8px; font-size:12.5px; font-weight:700; color:#3D465C; line-height:1.45; word-break:keep-all;}
+.sheet-lead b{font-weight:900; color:var(--navy);}
+.sheet-note{margin:10px 2px 0; font-size:11px; font-weight:700; color:var(--muted); line-height:1.5; word-break:keep-all;}
+
+/* summary checklist card (print / capture friendly) */
+.sc-card{
+  background:var(--paper); border:2.2px solid var(--navy); border-radius:18px; overflow:hidden;
+  box-shadow:0 4px 0 rgba(20,30,48,.22), 0 12px 22px rgba(20,30,48,.08);
+}
+.sc-head{
+  position:relative; padding:9px 14px 8px; color:var(--ivory);
+  background:linear-gradient(135deg, #243656 0%, var(--navy) 58%, #0D1524 100%);
+  border-bottom:2px solid var(--navy-deep);
+}
+.sc-head::after{content:''; position:absolute; inset:6px; border:1px solid rgba(223,189,105,.55); border-radius:10px; pointer-events:none;}
+.sc-kicker{position:relative; display:inline-block; margin:0; font-size:10.5px; font-weight:900; letter-spacing:.1em; color:var(--gold);}
+.sc-title{position:relative; margin:3px 0 0; font-family:'Hahmlet','Pretendard',serif; font-weight:800; font-size:19px; line-height:1.22; color:#FBF7EA; word-break:keep-all;}
+.sc-sub{position:relative; margin:3px 0 0; font-size:11.5px; font-weight:800; color:#D9C68A; word-break:keep-all;}
+.sc-list{list-style:none; margin:0; padding:4px 10px 2px;}
+.sc-list li{display:flex; align-items:flex-start; gap:8px; padding:4.5px 2px; border-bottom:1px dashed #DDD2B5;}
+.sc-list li:last-child{border-bottom:none;}
+.sc-month{
+  flex:0 0 44px; width:44px; text-align:center; font-family:'Hahmlet','Pretendard',serif; font-weight:800;
+  font-size:11.5px; line-height:1.1; color:var(--navy); background:linear-gradient(180deg,#F8E9BA,var(--gold));
+  border:1.4px solid var(--navy); border-radius:8px; padding:4px 0 3px; margin-top:1px;
+}
+.sc-body{flex:1 1 auto; min-width:0;}
+.sc-body p{margin:0; font-size:11.7px; font-weight:700; line-height:1.4; color:#2A3346; word-break:keep-all;}
+.sc-body p b{font-family:'Hahmlet','Pretendard',serif; font-weight:800; font-size:12.5px; color:var(--navy);}
+.sc-foot{margin:0; padding:6px 14px 7px; font-size:10.8px; font-weight:800; color:var(--muted); line-height:1.45; background:var(--cream); border-top:1.5px solid var(--line); word-break:keep-all; text-align:center;}
+
+@media (min-width:620px){
+  .sheet-backdrop{align-items:center; padding:18px;}
+  .sheet{border-bottom:2.6px solid var(--navy); border-radius:26px; max-height:88vh; max-height:88dvh;}
+}
+@media (max-width:365px){
+  .hud-top .logo{font-size:8.5px; padding:3px 6px 2px;}
+  .round-chip{font-size:12.5px; padding:4px 7px 3px;}
+  .timer{font-size:11.5px; padding:3px 7px 3px 4px;}
+  .opt{font-size:13.3px; padding:8px 10px 8px 8px; gap:8px;}
+  .q-text{font-size:16.8px;}
+  .btn-start .bt b{font-size:22px;}
+  .btn-start .bt span{font-size:11px;}
+  .btn-summary{font-size:13.5px;}
+  .pills{gap:5px;}
+  .pill{font-size:10.6px; padding:5px 7px 4px;}
+}
+@media (min-width:860px){
+  #screenStart{padding-left:28px; padding-right:28px; padding-top:18px; padding-bottom:16px;}
+}
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{animation-duration:.001s !important; animation-iteration-count:1 !important; transition-duration:.001s !important;}
+}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- ===================== START ===================== -->
+  <section class="screen active" id="screenStart" aria-label="시작 화면">
+    <div class="st-main">
+      <div class="st-top">
+        <span class="logo">MEGA MGC COFFEE</span>
+        <span class="finale-pill">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2 l1.9 4.6 4.6 1.9 -4.6 1.9 -1.9 4.6 -1.9 -4.6 -4.6 -1.9 4.6 -1.9z" fill="#141E30"/></svg>
+          12월 피날레 · 2027 총정리
+        </span>
+      </div>
+
+      <div class="hero-card">
+        <svg class="hero-svg" viewBox="0 0 344 176" role="img" aria-label="트로피와 월계수, 12개월 원형 점이 있는 2027 피날레 엠블럼">
+          <defs>
+            <linearGradient id="hNavy" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#253657"/><stop offset=".55" stop-color="#16223A"/><stop offset="1" stop-color="#0C1320"/>
+            </linearGradient>
+            <linearGradient id="hGold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#F6E6B4"/><stop offset=".48" stop-color="#DFBD69"/><stop offset="1" stop-color="#B58E38"/>
+            </linearGradient>
+            <radialGradient id="hGlow" cx="50%" cy="46%" r="50%">
+              <stop offset="0" stop-color="#DFBD69" stop-opacity=".20"/><stop offset="1" stop-color="#DFBD69" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect x="1" y="1" width="342" height="174" rx="22" fill="url(#hNavy)"/>
+          <rect x="8" y="8" width="328" height="160" rx="16" fill="none" stroke="#DFBD69" stroke-width="1.3" opacity=".8"/>
+          <rect x="12.5" y="12.5" width="319" height="151" rx="12.5" fill="none" stroke="#DFBD69" stroke-width=".6" opacity=".38"/>
+          <!-- corner diamonds -->
+          <g fill="#DFBD69">
+            <path d="M22 17 l2 4 4 2 -4 2 -2 4 -2 -4 -4 -2 4 -2z"/>
+            <path d="M322 17 l2 4 4 2 -4 2 -2 4 -2 -4 -4 -2 4 -2z"/>
+            <path d="M22 147 l2 4 4 2 -4 2 -2 4 -2 -4 -4 -2 4 -2z"/>
+            <path d="M322 147 l2 4 4 2 -4 2 -2 4 -2 -4 -4 -2 4 -2z"/>
+          </g>
+          <text x="172" y="27" text-anchor="middle" font-family="Bodoni Moda, Hahmlet, serif" font-size="12" letter-spacing="4" fill="#DFBD69">2027</text>
+          <circle cx="172" cy="82" r="58" fill="url(#hGlow)"/>
+          <!-- subtle rays -->
+          <g stroke="#DFBD69" stroke-width="1" opacity=".24" stroke-linecap="round">
+            <path d="M172 44 V30"/><path d="M136 56 L124 46"/><path d="M208 56 L220 46"/>
+            <path d="M118 86 H104"/><path d="M226 86 H240"/>
+            <path d="M132 112 L121 122"/><path d="M212 112 L223 122"/>
+          </g>
+          <!-- laurel wreath -->
+          <g fill="#DFBD69" opacity=".92">
+            <ellipse cx="129" cy="50" rx="2.7" ry="7" transform="rotate(32 129 50)"/>
+            <ellipse cx="119" cy="62" rx="2.7" ry="7.4" transform="rotate(58 119 62)"/>
+            <ellipse cx="116" cy="76" rx="2.7" ry="7.4" transform="rotate(78 116 76)"/>
+            <ellipse cx="120" cy="90" rx="2.7" ry="7.4" transform="rotate(102 120 90)"/>
+            <ellipse cx="130" cy="102" rx="2.7" ry="7.2" transform="rotate(124 130 102)"/>
+            <ellipse cx="144" cy="110" rx="2.7" ry="7" transform="rotate(140 144 110)"/>
+            <ellipse cx="215" cy="50" rx="2.7" ry="7" transform="rotate(-32 215 50)"/>
+            <ellipse cx="225" cy="62" rx="2.7" ry="7.4" transform="rotate(-58 225 62)"/>
+            <ellipse cx="228" cy="76" rx="2.7" ry="7.4" transform="rotate(-78 228 76)"/>
+            <ellipse cx="224" cy="90" rx="2.7" ry="7.4" transform="rotate(-102 224 90)"/>
+            <ellipse cx="214" cy="102" rx="2.7" ry="7.2" transform="rotate(-124 214 102)"/>
+            <ellipse cx="200" cy="110" rx="2.7" ry="7" transform="rotate(-140 200 110)"/>
+          </g>
+          <path d="M150 112 C120 104 106 78 122 50" fill="none" stroke="#DFBD69" stroke-width="1.8" stroke-linecap="round" opacity=".75"/>
+          <path d="M194 112 C224 104 238 78 222 50" fill="none" stroke="#DFBD69" stroke-width="1.8" stroke-linecap="round" opacity=".75"/>
+          <!-- trophy -->
+          <g>
+            <path d="M145 50 C126 50 126 78 147 82" fill="none" stroke="#DFBD69" stroke-width="4.4" stroke-linecap="round"/>
+            <path d="M199 50 C218 50 218 78 197 82" fill="none" stroke="#DFBD69" stroke-width="4.4" stroke-linecap="round"/>
+            <path d="M145 42 H199 V62 C199 82 187 94 172 94 C157 94 145 82 145 62 Z" fill="url(#hGold)" stroke="#0C1320" stroke-width="2"/>
+            <rect x="141" y="37" width="62" height="8" rx="4" fill="#F6E6B4" stroke="#0C1320" stroke-width="2"/>
+            <path d="M152 51 V63 C152 73 157 81 164 86" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" opacity=".5"/>
+            <path d="M172 56 l2.4 5.6 5.6 2.4 -5.6 2.4 -2.4 5.6 -2.4 -5.6 -5.6 -2.4 5.6 -2.4z" fill="#141E30" opacity=".85"/>
+            <rect x="168" y="94" width="8" height="9" fill="#DFBD69" stroke="#0C1320" stroke-width="1.8"/>
+            <rect x="163" y="103" width="18" height="5" rx="2" fill="#C49E47" stroke="#0C1320" stroke-width="1.6"/>
+            <path d="M155 118 h34 l4 7 h-42z" fill="#DFBD69" stroke="#0C1320" stroke-width="1.8" stroke-linejoin="round"/>
+            <rect x="151" y="125" width="42" height="6" rx="3" fill="#C49E47" stroke="#0C1320" stroke-width="1.8"/>
+          </g>
+          <!-- sparkles -->
+          <g fill="#F6E6B4">
+            <path d="M84 42 l1.6 3.8 3.8 1.6 -3.8 1.6 -1.6 3.8 -1.6 -3.8 -3.8 -1.6 3.8 -1.6z"/>
+            <path d="M262 60 l1.4 3.4 3.4 1.4 -3.4 1.4 -1.4 3.4 -1.4 -3.4 -3.4 -1.4 3.4 -1.4z" opacity=".85"/>
+            <circle cx="252" cy="36" r="1.7" opacity=".7"/>
+            <circle cx="96" cy="108" r="1.5" opacity=".6"/>
+            <circle cx="244" cy="112" r="1.5" opacity=".6"/>
+          </g>
+          <!-- 12 month dots -->
+          <g>
+            <circle cx="84" cy="151" r="4" fill="#141E30" stroke="#DFBD69" stroke-width="1.4"/>
+            <circle cx="100" cy="151" r="4" fill="#141E30" stroke="#DFBD69" stroke-width="1.4"/>
+            <circle cx="116" cy="151" r="4" fill="#141E30" stroke="#DFBD69" stroke-width="1.4"/>
+            <circle cx="132" cy="151" r="4" fill="#141E30" stroke="#DFBD69" stroke-width="1.4"/>
+            <circle cx="148" cy="151" r="4" fill="#141E30" stroke="#DFBD69" stroke-width="1.4"/>
+            <circle cx="164" cy="151" r="4" fill="#141E30" stroke="#DFBD69" stroke-width="1.4"/>
+            <circle cx="180" cy="151" r="4" fill="#141E30" stroke="#DFBD69" stroke-width="1.4"/>
+            <circle cx="196" cy="151" r="4" fill="#141E30" stroke="#DFBD69" stroke-width="1.4"/>
+            <circle cx="212" cy="151" r="4" fill="#141E30" stroke="#DFBD69" stroke-width="1.4"/>
+            <circle cx="228" cy="151" r="4" fill="#141E30" stroke="#DFBD69" stroke-width="1.4"/>
+            <circle cx="244" cy="151" r="4" fill="#141E30" stroke="#DFBD69" stroke-width="1.4"/>
+            <circle cx="260" cy="151" r="5.2" fill="#DFBD69" stroke="#0C1320" stroke-width="1.4"/>
+          </g>
+        </svg>
+      </div>
+
+      <h1 class="hero-title"><span class="title-main">2027 <em>1년 복습</em> 퀴즈</span></h1>
+      <p class="hero-sub">1월 동파부터 11월 스팀 관리까지, 월별 1문항씩!</p>
+
+      <div class="pills" aria-label="핵심 키워드">
+        <span class="pill"><i></i>12개월 완주</span>
+        <span class="pill"><i></i>오답별 해설</span>
+        <span class="pill pill-gold"><i></i>수료 배지</span>
+      </div>
+
+      <button class="btn-start" id="btnStart" type="button">
+        <span class="start-ico" aria-hidden="true">
+          <svg viewBox="0 0 48 48">
+            <circle cx="24" cy="24" r="21" fill="#DFBD69" stroke="#0C1320" stroke-width="2.4"/>
+            <circle cx="24" cy="24" r="16" fill="none" stroke="#0C1320" stroke-width="1" opacity=".35"/>
+            <path d="M19 14.5 L34 24 L19 33.5 Z" fill="#141E30" stroke="#141E30" stroke-width="2.6" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="bt"><b>복습 시작하기</b><span>12문항 · 약 4분 · 월별 1문항</span></span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </button>
+
+      <button class="btn-summary" id="btnSummaryStart" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#141E30" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="3" width="16" height="18" rx="3"/>
+          <path d="M8 8h8M8 12h8M8 16h5"/>
+        </svg>
+        <span>1년 핵심 요약 카드</span>
+        <span class="cnt">12줄</span>
+      </button>
+    </div>
+
+    <div class="st-foot">
+      <div id="startBestWrap"><p class="best-chip" id="startBest" hidden></p></div>
+      <p class="foot">일반 매장 관리·2027 최신 법령 참고 기준이에요.<br>2026.12 기준 · 매장 내규를 함께 확인하세요.</p>
+    </div>
+  </section>
+
+  <!-- ===================== GAME ===================== -->
+  <section class="screen" id="screenGame" aria-label="2027 1년 복습 퀴즈">
+    <header class="hud" id="hud">
+      <div class="hud-inner">
+        <div class="hud-top">
+          <span class="logo">MEGA MGC COFFEE</span>
+          <span class="round-chip">문제 <b id="roundNow">1</b> / 12</span>
+          <span class="timer" id="timerBox" aria-label="경과 시간">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#DFBD69" stroke-width="2.2" stroke-linecap="round">
+              <circle cx="12" cy="13.2" r="8.3" fill="#1F2E4A"/>
+              <path d="M12 8.8 v4.6 l3 2"/>
+              <path d="M9.4 2.4 h5.2"/>
+            </svg>
+            <span id="timerNum">00:00</span>
+          </span>
+          <button class="hud-btn" id="btnSheetGame" type="button" aria-label="1년 핵심 요약 카드 열기">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#141E30" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 5.5 h16 M4 12 h16 M4 18.5 h10"/>
+            </svg>
+            요약
+          </button>
+        </div>
+        <div class="gauge-wrap">
+          <div class="gauge-bar" aria-hidden="true"><i id="gaugeFill"></i></div>
+          <span class="gauge-score">정답 <b id="scoreNow">0</b></span>
+        </div>
+      </div>
+    </header>
+
+    <main class="play">
+      <article class="q-card" id="qCard">
+        <div class="q-meta">
+          <span class="month-badge" id="qMonth">1월 · 동파 방지</span>
+          <span class="tag tag-type" id="qType">4지선다</span>
+        </div>
+        <h1 class="q-text" id="qText"></h1>
+      </article>
+
+      <div class="options" id="options" role="group" aria-label="보기"></div>
+
+      <div class="feedback" id="feedback" role="status" aria-live="polite" hidden></div>
+    </main>
+  </section>
+
+  <!-- ===================== RESULT ===================== -->
+  <section class="screen" id="screenResult" aria-label="결과">
+    <div class="res-top">
+      <span class="logo">MEGA MGC COFFEE</span>
+      <span class="tag">12개월 완주</span>
+    </div>
+
+    <div class="medal">
+      <svg viewBox="0 0 172 172" aria-hidden="true">
+        <defs>
+          <linearGradient id="mGold" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#F6E6B4"/><stop offset=".5" stop-color="#DFBD69"/><stop offset="1" stop-color="#B58E38"/>
+          </linearGradient>
+        </defs>
+        <path d="M60 114 L44 158 L67 146 L78 166 L90 124 Z" fill="#1F2E4A" stroke="#0C1320" stroke-width="3.6" stroke-linejoin="round"/>
+        <path d="M112 114 L128 158 L105 146 L94 166 L82 124 Z" fill="#1F2E4A" stroke="#0C1320" stroke-width="3.6" stroke-linejoin="round"/>
+        <circle cx="86" cy="78" r="62" fill="url(#mGold)" stroke="#0C1320" stroke-width="4.6"/>
+        <circle cx="86" cy="78" r="48" fill="#FAF8F2" stroke="#0C1320" stroke-width="2.6" stroke-dasharray="2 7" stroke-linecap="round"/>
+        <circle cx="86" cy="78" r="42" fill="none" stroke="#DFBD69" stroke-width="1.2"/>
+        <path d="M26 42 l4 9 9 4 -9 4 -4 9 -4 -9 -9 -4 9 -4z" fill="#FAF8F2" stroke="#0C1320" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M148 96 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#FAF8F2" stroke="#0C1320" stroke-width="2.2" stroke-linejoin="round"/>
+      </svg>
+      <div class="medal-score"><b id="resScore">100</b><span>점</span></div>
+    </div>
+
+    <p class="res-cap">2027 1년 복습 점수</p>
+    <h1 class="res-rank" id="resRank">대상</h1>
+    <p class="res-line" id="resLine"></p>
+    <p class="res-best" id="resBest"></p>
+
+    <div class="award-card" id="awardCard" role="img" aria-label="2027 매장 1년 복습 수료 배지">
+      <div class="aw-stars" id="awStars" aria-hidden="true">
+        <span class="aw-star"><svg viewBox="0 0 24 24"><path d="M12 2.2 l3 6.2 6.8 1 -4.9 4.8 1.2 6.8 -6.1 -3.2 -6.1 3.2 1.2 -6.8 -4.9 -4.8 6.8 -1z" fill="#DFBD69" stroke="#0C1320" stroke-width="1.4" stroke-linejoin="round"/></svg></span>
+        <span class="aw-star"><svg viewBox="0 0 24 24"><path d="M12 2.2 l3 6.2 6.8 1 -4.9 4.8 1.2 6.8 -6.1 -3.2 -6.1 3.2 1.2 -6.8 -4.9 -4.8 6.8 -1z" fill="#DFBD69" stroke="#0C1320" stroke-width="1.4" stroke-linejoin="round"/></svg></span>
+        <span class="aw-star"><svg viewBox="0 0 24 24"><path d="M12 2.2 l3 6.2 6.8 1 -4.9 4.8 1.2 6.8 -6.1 -3.2 -6.1 3.2 1.2 -6.8 -4.9 -4.8 6.8 -1z" fill="#DFBD69" stroke="#0C1320" stroke-width="1.4" stroke-linejoin="round"/></svg></span>
+        <span class="aw-star"><svg viewBox="0 0 24 24"><path d="M12 2.2 l3 6.2 6.8 1 -4.9 4.8 1.2 6.8 -6.1 -3.2 -6.1 3.2 1.2 -6.8 -4.9 -4.8 6.8 -1z" fill="#DFBD69" stroke="#0C1320" stroke-width="1.4" stroke-linejoin="round"/></svg></span>
+        <span class="aw-star"><svg viewBox="0 0 24 24"><path d="M12 2.2 l3 6.2 6.8 1 -4.9 4.8 1.2 6.8 -6.1 -3.2 -6.1 3.2 1.2 -6.8 -4.9 -4.8 6.8 -1z" fill="#DFBD69" stroke="#0C1320" stroke-width="1.4" stroke-linejoin="round"/></svg></span>
+      </div>
+      <p class="award-kicker">2027 매장 교육 시리즈 · 12월 피날레</p>
+      <p class="award-title">2027 매장 1년 복습<br><b>수료 배지</b></p>
+      <p class="award-sub">1월~12월 핵심 과정 완주 · <span id="awardDate"></span></p>
+      <span class="award-grade" id="awardGrade">등급 · 대상</span>
+    </div>
+
+    <div class="card sum-card">
+      <div class="card-head"><h2>오늘의 기록</h2><span id="resCountTop">12 / 12</span></div>
+      <div class="sum-grid">
+        <div class="sum-cell ok"><span class="sum-label">정답</span><span class="sum-val" id="sumCorrect">12<small> / 12</small></span></div>
+        <div class="sum-cell"><span class="sum-label">오답</span><span class="sum-val" id="sumWrong">0<small> 개</small></span></div>
+        <div class="sum-cell"><span class="sum-label">소요 시간</span><span class="sum-val" id="sumTime">00:00</span></div>
+      </div>
+    </div>
+
+    <h2 class="sec-title" id="reviewTitle">오답 복습 카드</h2>
+    <div class="review-list" id="reviewList"></div>
+
+    <button class="btn btn-primary btn-xl" id="btnRetry" type="button">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M19 12a7 7 0 1 1 -2.05 -4.95"/>
+        <path d="M19 4v4.5h-4.5"/>
+      </svg>
+      다시 하기
+    </button>
+    <button class="btn" id="btnResultSheet" type="button" style="width:100%; margin-top:9px; min-height:50px; font-size:15px;">
+      1년 핵심 요약 카드 보기
+    </button>
+    <button class="btn-text" id="btnHome" type="button">처음 화면으로</button>
+  </section>
+
+</div>
+
+<!-- ===================== SHEET ===================== -->
+<div class="sheet-backdrop" id="sheetBackdrop" hidden>
+  <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-grab" aria-hidden="true"></div>
+    <header class="sheet-head">
+      <h2 id="sheetTitle">2027 1년 핵심 요약 카드</h2>
+      <button class="sheet-close" id="sheetClose" type="button" aria-label="닫기">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#141E30" stroke-width="2.8" stroke-linecap="round">
+          <path d="M6 6l12 12M18 6L6 18"/>
+        </svg>
+      </button>
+    </header>
+    <div class="sheet-body" id="sheetBody">
+      <div class="sc-card" id="summaryCard">
+        <div class="sc-head">
+          <p class="sc-kicker">2027 매장 1년 핵심 요약</p>
+          <h3 class="sc-title">1월부터 12월까지, 한 줄 체크리스트</h3>
+          <p class="sc-sub">인쇄하거나 캡처해서 매장에 붙여 두세요!</p>
+        </div>
+        <ol class="sc-list">
+          <li><span class="sc-month">1월</span><div class="sc-body"><p><b>동파 방지</b> — 보일러 ‘외출’ 모드·수도꼭지 똑똑·창문 닫기·노출 배관 보온재 (머신은 켜 둔 채 퇴근)</p></div></li>
+          <li><span class="sc-month">2월</span><div class="sc-body"><p><b>스팀</b> — 스팀팁 절반만·‘치지직’ 후 조용한 롤링·약 60~65℃에서 OFF</p></div></li>
+          <li><span class="sc-month">3월</span><div class="sc-body"><p><b>친절 응대</b> — 키오스크 어려운 어르신은 포스 안내·맛 불만은 공감 후 재제조</p></div></li>
+          <li><span class="sc-month">4월</span><div class="sc-body"><p><b>냉장고 온도 점검</b> — 냉장 0~10℃ · 냉동 -18℃ 이하 · 온도계 정기 확인</p></div></li>
+          <li><span class="sc-month">5월</span><div class="sc-body"><p><b>휘핑</b> — 냉장 보관 · 개봉 후 당일 포함 3일 · 노즐 바로 세척</p></div></li>
+          <li><span class="sc-month">6월</span><div class="sc-body"><p><b>위생 점검</b> — 당일 포함! 레몬·자몽→12/26 · 연유·퓨레·밀크티 냉장 · 꿀 상온 · 베리 3종 분리</p></div></li>
+          <li><span class="sc-month">7월</span><div class="sc-body"><p><b>장마 대비</b> — 어닝 접기·우산꽂이·바닥 물기·제습 ON·누수 확인·전선 점검</p></div></li>
+          <li><span class="sc-month">8월</span><div class="sc-body"><p><b>제빙기 청소</b> — 1·2판째 얼음은 버리고 3번째부터 사용 · 냉판 덮개는 살살</p></div></li>
+          <li><span class="sc-month">9월</span><div class="sc-body"><p><b>연휴 문 단속</b> — 출입문·뒷문 이중 잠금·창문 확인·불필요 전원 차단(냉장·냉동 유지)·시재 보관</p></div></li>
+          <li><span class="sc-month">10월</span><div class="sc-body"><p><b>근로계약·노동법</b> — 2027 최저임금 10,700원 · 4시간 휴게는 명시 요청 시만 · 계약서 전자교부</p></div></li>
+          <li><span class="sc-month">11월</span><div class="sc-body"><p><b>스팀 관리</b> — 사용 직후 퍼지·전용 행주 · 마감 시 스팀팁 분리 세척 · O링 확인</p></div></li>
+          <li><span class="sc-month">12월</span><div class="sc-body"><p><b>총정리</b> — 당일 포함·꿀 상온·3번째 얼음·명시적 요청, 헷갈리는 기본기 한 번 더!</p></div></li>
+        </ol>
+        <p class="sc-foot">일반 매장 관리·2027 최신 법령 참고 기준이에요.</p>
+      </div>
+      <p class="sheet-note">2026.12 기준으로 정리한 교육용 요약이에요. 매장 사정과 내규에 따라 세부 기준이 다를 수 있으니 함께 확인하세요.</p>
+    </div>
+  </section>
+</div>
+
+<div id="srStatus" class="sr-only" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  var TOTAL = 12;
+  var BEST_KEY = 'year-review-quiz:best';
+
+  /* ---------------- 12 questions (월별 1문항) ---------------- */
+  var QUIZ = [
+    {
+      month: '1월', topic: '동파 방지', type: 'choice',
+      q: '한파 예보가 있는 날, 마감 후 매장을 나서기 전 조치로 가장 알맞은 것은?',
+      options: [
+        { t: '보일러는 전원을 끄지 않고 ‘외출(동파방지)’ 모드로 두고, 수도꼭지는 온수 쪽으로 살짝 틀어 물이 뚝뚝 흐르게 하며, 창문은 닫고 노출 배관에 보온재를 감싼다', ok: true },
+        { t: '동파를 막으려면 보일러와 함께 에스프레소 머신·정수기 전원도 모두 끄고 잠근다', note: '에스프레소 머신·정수기 잔수는 끄지 않아요!', why: '실제 매장 동파 대비 대상은 보일러·수도꼭지·창문·노출 배관 4가지예요. 에스프레소 머신은 전원을 켜 둔 채 퇴근하기 때문에 동파 걱정이 없고, 정수기 잔수를 빼는 항목도 동파 대비에 포함되지 않아요.' },
+        { t: '수도꼭지는 꽉 잠그고, 보일러도 완전히 꺼서 전기 요금을 아낀다', note: '꽉 잠근 수도꼭지와 꺼 버린 보일러는 동파 위험!', why: '수도꼭지를 꽉 잠그면 배관 안에 고인 물이 얼기 쉬워요. 온수 쪽으로 살짝 틀어 물이 한 방울씩 뚝뚝 흐르게 두고, 보일러도 끄지 말고 ‘외출’ 또는 ‘동파방지’ 모드로 켜 두어야 해요.' },
+        { t: '창문은 환기차 열어 두고, 노출 배관은 눈으로 확인만 하고 그대로 둔다', note: '열린 창문과 보온재 없는 배관은 얼어요!', why: '열린 창문으로 찬바람이 들어오면 매장 안 온도가 영하로 내려갈 수 있어요. 창문과 출입문 틈새는 꽉 닫고, 외부·벽면 노출 배관과 계량기는 보온재로 꼼꼼히 감싸 주세요.' }
+      ],
+      evidence: '동파 방지 4가지 — 보일러 ‘외출(동파방지)’ 모드, 수도꼭지 미세 통수(물 뚝뚝), 창문·출입문 밀폐, 노출 배관 보온재 감싸기.',
+      caution: '에스프레소 머신·정수기 잔수를 빼는 항목은 실제 매장 동파 대비와 달라요. 헷갈리지 마세요!',
+      tip: '마감 체크리스트에 ‘보일러·수도꼭지·창문·배관’ 4가지를 넣어 두면 한파에도 빠뜨리지 않아요.'
+    },
+    {
+      month: '2월', topic: '스팀', type: 'choice',
+      q: '우유 스팀의 올바른 자세·소리·온도로 가장 알맞은 것은?',
+      options: [
+        { t: '스팀팁 끝을 우유 표면에 절반만 살짝 담그고 피처를 약간 기울인 뒤, ‘치지직~’ 공기 주입이 끝나면 팁을 살짝 올려 조용한 ‘치이이익~’ 롤링으로 전환하고 약 60~65℃에서 끈다', ok: true },
+        { t: '스팀팁을 우유 바닥까지 깊숙이 넣고 ‘치지직~’ 소리를 계속 유지하며 80~85℃까지 데운다', note: '너무 깊으면 굉음·과열, 계속 ‘치지직’이면 거친 거품!', why: '팁이 너무 깊으면 ‘끼이이익~’ 굉음이 나고 우유가 과열되기 쉬워요. 또 공기 주입 후에도 ‘치지직’이 계속되면 거품이 거칠어지고, 80℃ 이상은 단백질이 변성되는 과열 구간이에요.' },
+        { t: '‘끼이이익~’ 굉음이 날수록 공기가 잘 섞여 벨벳 마이크로폼이 된다', note: '굉음은 팁이 너무 깊다는 신호예요.', why: '‘끼이이익~’ 굉음은 스팀팁이 우유 속에 너무 깊이 들어가 증기가 빠져나오지 못할 때 나요. 팁을 살짝 올려 표면 가까이에서 조용히 소용돌이(롤링)쳐야 촘촘한 벨벳 폼이 만들어져요.' },
+        { t: '온도는 상관없고 거품 양만 보면 되고, 65℃를 넘어도 맛에는 영향이 없다', note: '65℃를 넘으면 단백질이 변성돼요!', why: '65℃를 넘기면 우유 단백질이 변성돼 고무 같은 질감·분리·누린내가 생겨요. 거품 양과 온도를 함께 보고, 온도 스티커가 65℃를 가리키면 바로 OFF해야 해요.' }
+      ],
+      evidence: '스팀 기본 3가지 — ① 팁은 표면에 절반만·피처 살짝 기울이기 ② ‘치지직~’ 공기 주입 후 조용한 롤링 ③ 약 60~65℃에서 OFF.',
+      caution: '65℃를 넘기면 단백질이 변성돼 분리·누린내가 생겨요. 스티커 확인 후 즉시 OFF!',
+      tip: '‘치지직~’은 시작할 때만, 거품이 차면 바로 조용한 ‘치이이익~’ 롤링으로 전환하세요.'
+    },
+    {
+      month: '3월', topic: '친절 응대', type: 'choice',
+      q: '키오스크 앞에서 어르신이 “어디를 눌러야 할지 모르겠다”고 하십니다. 가장 친절한 응대는?',
+      options: [
+        { t: '가까이 다가가 눈을 맞추고 “제가 포스로 바로 주문해 드릴게요”라며 옆에서 친절히 도와드린다', ok: true },
+        { t: '“저기 위에 큰 화면 누르시면 돼요”라고 손짓으로만 알려드린다', note: '멀리서 손짓만으로는 부족해요.', why: '키오스크가 낯선 손님께는 멀리서 화면만 가리키는 것으로는 부족해요. 가까이 다가가 눈을 맞추고 포스 주문으로 편하게 도와드리는 것이 가장 친절한 응대예요.' },
+        { t: '“지금 바빠서요”라며 뒤에 서 있는 분 먼저 도와드린다', note: '바빠도 어르신을 그냥 지나치지 않아요.', why: '바쁜 상황이라도 어르신을 그냥 지나치면 크게 불편을 드려요. 짧게라도 “제가 도와드릴게요”라고 말을 걸고, 포스로 바로 주문을 받아 드려요.' },
+        { t: '“천천히 읽어보시면 화면에 다 나와요”라고 기다리게 한다', note: '키오스크는 어르신께 낯설어요.', why: '키오스크 화면은 글씨와 단계가 많아 어르신이 혼자 하기 어려워요. 옆에서 함께 눌러드리며 포스 주문으로 도와드려야 해요.' }
+      ],
+      evidence: '3월 친절 응대 — 키오스크가 어려운 어르신은 포스로 직접 주문 안내. 맛이 다르다는 말에는 먼저 공감·사과한 뒤 원인을 확인하고 재제조.',
+      caution: '맛 불만에는 “레시피대로 만들었다”보다 “불편하셨겠어요, 죄송합니다”로 시작하세요.',
+      tip: '주문 변경·대기 안내 때도 지금 순서와 예상 시간을 정확히 말해 주면 손님이 한결 편안해요.'
+    },
+    {
+      month: '4월', topic: '냉장고 온도 점검', type: 'choice',
+      q: '매장 냉장고·냉동고 온도 관리 기준으로 옳은 것은?',
+      options: [
+        { t: '일반 식품은 냉장 0~10℃ · 냉동 -18℃ 이하로 관리하고, 온도계는 정기적으로 확인한다', ok: true },
+        { t: '냉장은 0~10℃, 냉동은 -5℃ 정도면 충분하다', note: '냉동 기준은 -18℃ 이하예요!', why: '냉동 보관 기준은 -18℃ 이하예요. -5℃처럼 온도가 높으면 냉동식품이 눅거나 변질될 수 있어요. 냉동고 문이 제대로 닫혔는지도 함께 확인하세요.' },
+        { t: '냉장은 -18℃ 이하, 냉동은 0~10℃로 관리한다', note: '냉장·냉동 기준을 바꿔 외웠어요!', why: '냉장과 냉동 기준을 바꿔 외웠어요! 냉장은 0~10℃, 냉동은 -18℃ 이하가 맞아요. 실온은 1~35℃, 상온은 15~25℃예요.' },
+        { t: '온도계 한 번 맞춰 두면 온도는 다시 확인하지 않아도 된다', note: '온도계는 정기적으로 확인해요.', why: '문을 여닫거나 온도계 위치가 바뀌면 표시가 달라질 수 있어요. 온도계는 정기적으로 확인하고, 기준을 벗어나면 바로 조치해야 해요.' }
+      ],
+      evidence: '식자재 보관 기준 — 냉장 0~10℃ · 냉동 -18℃ 이하 · 실온 1~35℃ · 상온 15~25℃. 냉장고 온도계는 정기적으로 확인.',
+      caution: '냉장·냉동 문이 완전히 닫혔는지, 온도계 표시가 정상인지 하루에 한 번은 꼭 보세요.',
+      tip: '온도계가 고장 났거나 표시가 이상하면 정기 점검·교체 일정도 함께 잡아 두세요.'
+    },
+    {
+      month: '5월', topic: '휘핑', type: 'choice',
+      q: '12/24에 개봉한 휘핑크림의 보관과 사용기한으로 가장 알맞은 것은?',
+      options: [
+        { t: '냉장 보관하고, 개봉일이 1일째라 오늘 포함 3일인 12/26까지 사용한다', ok: true },
+        { t: '냉동 보관하면 기한이 없어 오래 써도 된다', note: '휘핑크림은 냉장 보관이 원칙!', why: '휘핑크림은 냉장 보관이 원칙이에요. 냉동하면 분리·변질될 수 있으니 냉장(0~10℃)에서 개봉 후 3일 안에 사용하세요.' },
+        { t: '냉장 보관하되 오늘을 빼고 3일이라 12/27까지 사용한다', note: '안전보관일은 당일 포함! 12/26까지예요.', why: '안전보관일은 ‘당일 포함’이에요. 개봉일(12/24)이 1일째라 3일째인 12/26까지가 소비기한이에요. 하루 차이로 헷갈리기 쉬우니 주의하세요.' },
+        { t: '상온에 두고 사용 직전에 흔들어 쓴다', note: '휘핑크림은 냉장 보관!', why: '휘핑크림은 냉장 보관이 원칙이에요. 상온에 두면 급격히 상할 수 있고, 변질된 것은 즉시 폐기해야 해요. 사용 후 남은 휘핑크림은 깨끗하게 밀봉해 냉장 보관하세요.' }
+      ],
+      evidence: '휘핑크림 — 냉장 보관(0~10℃) · 개봉 후 안전보관일 3일(당일 포함). 변질 시 즉시 폐기.',
+      caution: '노즐·용기는 사용 후 바로 세척·건조하고, 남은 휘핑크림은 깨끗하게 밀봉해 냉장 보관하세요.',
+      tip: '라벨에 개봉일과 소비기한을 바로 적어 두면 ‘당일 포함’ 계산을 잊지 않아요.'
+    },
+    {
+      month: '6월', topic: '위생 점검', type: 'choice',
+      q: '오늘(12/24) 기준으로 정리한 식자재 관리, 옳은 것은?',
+      options: [
+        { t: '레몬·자몽 슬라이스는 오늘 만들면 12/26까지(당일 포함 3일) 사용하고, 꿀은 상온 보관한다', ok: true },
+        { t: '레몬·자몽 슬라이스는 오늘 만들면 12/27까지(오늘 제외 3일) 사용한다', note: '당일 포함 3일 → 12/26까지!', why: '안전보관일은 ‘당일 포함’이에요. 12/24가 1일째라 12/26까지가 소비기한이에요. 하루 차이로 기한을 착각하기 쉬워요.' },
+        { t: '유자청은 소분해 냉동 보관하고, 연유는 상온에 둔다', note: '유자청은 원용기 바로 사용, 연유는 냉장!', why: '유자청은 소분하지 않고 원용기에서 바로 사용하는 품목이에요. 연유는 냉장 보관이에요. 유자청을 덜 때는 물기 없는 마른 수저를 써요.' },
+        { t: '꿀은 냉장 보관이 원칙이고, 레몬퓨레·자몽퓨레·밀크티베이스는 상온 보관한다', note: '꿀은 상온, 퓨레·밀크티베이스는 냉장이에요!', why: '꿀은 상온(15~25℃) 보관이 원칙이에요. 반대로 레몬퓨레·자몽퓨레·밀크티베이스는 냉장 보관이에요. 헷갈리는 매장이 많은 항목이에요.' }
+      ],
+      evidence: '6월 식자재 기준 — 당일 포함 계산(레몬·자몽 12/24→12/26), 유자청 원용기 바로 사용, 연유·레몬퓨레·자몽퓨레·밀크티베이스 냉장, 꿀 상온, 베리 3종(딸기·트리플 믹스베리·레드커런트) 분리.',
+      caution: '유자청 통에 물기 묻은 수저를 넣거나 보관하면 곰팡이가 생길 수 있어요. 항상 깨끗하고 마른 수저로 덜어요.',
+      tip: '베리 3종은 서로 다른 품목이에요. 이름을 섞지 말고 각각 라벨을 붙여 냉동 보관하세요.'
+    },
+    {
+      month: '7월', topic: '장마 대비', type: 'ox',
+      q: '장마철에는 어닝을 펼쳐 두는 것이 좋고, 바닥에 놓인 전기선·멀티탭은 그대로 두어도 안전하다.',
+      answer: false,
+      whyWrong: '‘O’가 아닌 이유 — 장마철 어닝은 강풍·폭우로 찢어지지 않게 접어 두고, 젖은 바닥의 전선·멀티탭은 높이거나 정리해 누전·감전을 예방해요. 어닝 접기, 우산꽂이·발매트, 바닥 물기·미끄럼 확인, 에어컨 제습 ON, 누수·침수 확인, 전기선·멀티탭 점검 6가지를 모두 챙겨요.',
+      wrongNote: '어닝은 접고, 바닥 전선·멀티탭은 높여 누전을 예방해요!',
+      evidence: '장마철 매장 방어 6가지 — 어닝 접기, 우산꽂이·발매트, 바닥 물기·미끄럼 주의, 에어컨 제습 ON, 누수·침수 확인, 바닥 전기선·멀티탭 점검.',
+      caution: '에어컨 제습을 켜면 원두·파우더가 눅눅해지는 것을 막을 수 있어요.',
+      tip: '비 예보가 있으면 영업 전에 6가지를 한 번에 확인하세요.'
+    },
+    {
+      month: '8월', topic: '제빙기 청소', type: 'choice',
+      q: '제빙기 청소를 마치고 얼음을 다시 사용할 때, 올바른 순서는?',
+      options: [
+        { t: '청소·헹굼 후 전원을 켜고, 1판째와 2판째 얼음은 버린 뒤 3번째 얼음부터 사용한다', ok: true },
+        { t: '청소 직후 첫 얼음부터 바로 사용한다', note: '1·2판째 얼음은 버려요!', why: '청소 직후 첫 얼음에는 세정·헹굼 잔여물이 남을 수 있어요. 1판째와 2판째 얼음은 버리고 3번째 얼음부터 사용해야 해요.' },
+        { t: '3판째 얼음까지 모두 버리고 4번째 얼음부터 사용한다', note: '버리는 건 1·2판째 두 판이에요.', why: '버리는 건 1판째와 2판째, 두 판이에요. 3번째 얼음부터는 깨끗하게 사용할 수 있어요. 전원을 켜고 얼음이 만들어지면 얼음스쿱으로 한 판씩 확인해요.' },
+        { t: '헹굼 물을 버리지 않고 그대로 얼려 사용한다', note: '약품 섞인 물은 배수하고 깨끗한 물로 3번 헹궈요.', why: '청소 후에는 세정제 섞인 물을 배수하고, 깨끗한 물로 물탱크를 3번 헹군 뒤 사용해야 해요. 헹굼이 끝나면 전원을 끄고 깨끗한 물로 탱크를 충분히 헹궈요.' }
+      ],
+      evidence: '제빙기 청소 흐름 — 전원 OFF → 남은 얼음 빼기 → 패널·냉판 덮개 분리 → 세척·헹굼 → 재조립 → 1·2판째 얼음 폐기, 3번째 얼음부터 사용 → 전원 OFF 후 깨끗한 물로 3번 헹굼.',
+      caution: '냉판 덮개는 상단 플라스틱 고정 나사가 부러지지 않게 살살 분리하세요.',
+      tip: '청소 중간의 10분 청소·10분 린싱이 끝나면 전원을 꼭 OFF하고, 전원 스위치는 총 5번(3묶음) 누르게 돼요.'
+    },
+    {
+      month: '9월', topic: '연휴 문 단속', type: 'ox',
+      q: '추석 연휴처럼 매장을 며칠 비울 때는 냉장고·냉동고 전원까지 모두 꺼 두는 것이 좋다.',
+      answer: false,
+      whyWrong: '‘O’가 아닌 이유 — 연휴에 끄는 것은 불필요한 전원이고, 냉장·냉동은 식자재 보관을 위해 계속 켜 둬야 해요. 출입문·뒷문 이중 잠금, 창문 확인, 시재·귀중품 보관도 함께 챙겨요.',
+      wrongNote: '냉장·냉동은 유지! 불필요한 전원만 차단해요.',
+      evidence: '연휴 문 단속 4가지 — 출입문·뒷문 이중 잠금, 창문 확인, 불필요 전원 차단(냉장·냉동 유지), 시재·귀중품 보관.',
+      caution: '시재·귀중품은 눈에 띄지 않는 곳에 안전하게 보관하고, 마지막 퇴근자는 문 잠금을 두 번 확인하세요.',
+      tip: '연휴 전날 마감 체크리스트에 ‘문·창문·전원·시재’ 4칸을 만들어 두세요.'
+    },
+    {
+      month: '10월', topic: '근로계약·노동법', type: 'choice',
+      q: '오늘 딱 4시간 근무하는 알바생의 휴게시간, 어떻게 해야 할까요?',
+      options: [
+        { t: '근로자가 “휴게시간 없이 퇴근하고 싶다”고 명시적으로 요청한 경우에만 안 줘도 되고, 요청이 없으면 30분 이상 줘야 한다', ok: true },
+        { t: '요즘은 4시간 근무면 근로자 요청 없이도 휴게시간을 안 줘도 된다', note: '점주 일방 생략 불가! 명시적 요청이 먼저예요.', why: '점주가 일방적으로 빼면 법 위반이에요. 2026.12.10 시행 개정 근로기준법상 근로자의 ‘명시적 요청’이 있을 때만 4시간 근무 시 휴게시간을 생략할 수 있어요.' },
+        { t: '4시간 30분을 일하게 돼도 근로자가 요청했으면 휴게 없이 퇴근시켜도 된다', note: '4시간을 초과하면 휴게 선택제 적용 불가!', why: '휴게 선택제는 근로시간이 ‘딱 4시간’인 날에만 적용돼요. 4시간을 초과하면 30분 이상 휴게시간을 줘야 해요.' },
+        { t: '근로계약서에 “휴게시간 없음”이라고 미리 적어 두면 근로자는 나중에 바꿀 수 없다', note: '근로자가 언제든 변경·철회할 수 있어야 해요.', why: '근로자가 미리 요청할 수는 있지만 언제든 변경·철회할 수 있어야 해요. 계약서에 “휴게 없음”을 못 박고 바꾸지 못하게 하면 근로자의 명시적 요청으로 볼 수 없어요.' }
+      ],
+      evidence: '개정 근로기준법 제54조(2026.12.10 시행) — 근로시간이 4시간인 날, 근로자가 명시적으로 요청한 때에만 휴게시간 생략 가능. 4시간 초과 시 적용 불가.',
+      caution: '2027년 최저임금은 시급 10,700원! 근로계약서는 종이·전자문서 모두 근로자가 보관할 수 있게 꼭 교부하세요.',
+      tip: '주휴수당은 4주 평균 주 15시간 이상+개근이면 5인 미만 매장도 적용돼요. 2027.6.10부터는 시간 단위 연차 분할 청구권도 시행돼요.'
+    },
+    {
+      month: '11월', topic: '스팀 관리', type: 'choice',
+      q: '스팀 완드 사용 직후와 마감 때 관리로 가장 알맞은 것은?',
+      options: [
+        { t: '사용 직후 한 번 퍼지하고 젖은 전용 행주로 닦으며, 마감 때는 식힌 뒤 스팀팁을 분리해 따뜻한 물에 불려 전용 브러시로 구멍을 청소·헹굼·건조하고 O링의 찢김·경화를 확인한다', ok: true },
+        { t: '뜨거울 때 힘껏 조여 끼우고, O링은 끼어 있는지 확인하지 않아도 된다', note: '식힌 뒤 O링 확인하고 손으로 적당히 조여요.', why: '뜨거운 상태에서 무리하게 돌리면 나사산·O링이 손상돼요. 식힌 뒤 O링이 홈에 바르게 앉았는지 확인하고 손으로 적당히 조여요.' },
+        { t: '스팀팁은 한 달에 한 번만 분리 세척하면 충분하다', note: '마감 때마다 분리 세척!', why: '우유 때가 굳기 전에 마감 때마다 분리해 세척해야 해요. 따뜻한 물에 불리기 → 전용 브러시 → 헹굼·건조 순서로요.' },
+        { t: 'O링은 장식용 부품이라 없어도 스팀 작동에 문제없다', note: 'O링은 증기·우유 누출을 막는 밀봉 부품!', why: 'O링은 스팀팁 틈새로 증기·우유가 새지 않게 잡아주는 밀봉 부품이에요. 찢김·경화·변형이 보이면 바로 교체해요.' }
+      ],
+      evidence: '스팀 관리 — 사용 직후 퍼지·전용 행주 닦기, 마감 시 식힌 뒤 스팀팁 분리 세척(따뜻한 물에 불리기 → 전용 브러시 → 헹굼·건조), O링(오링) 마모·경화 시 교체.',
+      caution: '스팀 전용 행주는 다른 행주와 분리해 쓰고, 오염·냄새가 나면 바로 교체하세요.',
+      tip: '‘끼이이익~’ 굉음이 잦고 스팀이 약해지면 노즐 막힘 신호! 전원을 끄고 식힌 뒤 분리 세척하세요.'
+    },
+    {
+      month: '12월', topic: '총정리', type: 'choice',
+      q: '1년을 마무리하며 매장 기본기를 점검했습니다. 모두 올바르게 처리한 사람은?',
+      options: [
+        { t: '민지: 레몬·자몽 슬라이스는 오늘 만들면 12/26까지 · 스팀 완드는 사용 직후 퍼지와 전용 행주 닦기 · 4시간 근무자는 본인이 명시적으로 요청할 때만 휴게 생략', ok: true },
+        { t: '서준: 레몬·자몽 슬라이스는 12/27까지 · 스팀 완드는 마감 때만 분리 세척 · 4시간 근무는 요청 없이도 휴게 생략', note: '세 가지 모두 틀렸어요.', why: '12/24에 만들면 당일 포함 3일이라 12/26까지예요. 스팀 완드는 사용 직후에도 퍼지·전용 행주 닦기가 필요하고, 4시간 휴게 생략은 근로자의 명시적 요청이 있어야 해요.' },
+        { t: '하은: 유자청은 냄비에 소분해 냉동 · 꿀은 냉장 · 연유는 상온 보관', note: '세 가지 모두 기준과 반대예요.', why: '유자청은 소분하지 않고 원용기에서 바로 사용하고, 연유는 냉장, 꿀은 상온 보관이에요. 세 가지 모두 기준과 반대예요.' },
+        { t: '도윤: 휘핑크림은 냉동 · 청소 후 첫 얼음부터 사용 · 4시간 30분도 요청하면 휴게 생략', note: '세 가지 모두 틀렸어요.', why: '휘핑크림은 냉장 보관(개봉 후 3일), 제빙기는 1·2판째 얼음을 버리고 3번째부터 사용, 4시간 30분은 휴게 선택제 적용 대상이 아니에요.' }
+      ],
+      evidence: '1년 총정리 — 당일 포함 계산, 식자재 보관(냉장·상온), 스팀 퍼지·세척, 제빙기 1·2판째 얼음 폐기, 4시간 휴게 선택제.',
+      caution: '헷갈리는 4가지(당일 포함·꿀 상온·3번째 얼음·명시적 요청)를 특히 조심하세요.',
+      tip: '틀린 문항은 결과 화면의 오답 복습 카드와 ‘1년 핵심 요약 카드’로 한 번 더 확인하세요.'
+    }
+  ];
+
+  /* ---------------- shorthands ---------------- */
+  function $(id){ return document.getElementById(id); }
+  function el(tag, cls, text){
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined && text !== null) e.textContent = text;
+    return e;
+  }
+  function esc(s){
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+  function shuffle(arr){
+    var a = arr.slice(), i, j, t;
+    for (i = a.length - 1; i > 0; i--){
+      j = Math.floor(Math.random() * (i + 1));
+      t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function fmtTime(sec){
+    sec = Math.max(0, Math.floor(sec));
+    var m = Math.floor(sec / 60), s = sec % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+  }
+  function todayStr(){
+    var d = new Date();
+    return d.getFullYear() + '.' + ('0' + (d.getMonth() + 1)).slice(-2) + '.' + ('0' + d.getDate()).slice(-2);
+  }
+
+  /* ---------------- state ---------------- */
+  var state = {
+    idx: 0, correct: 0, locked: false, answers: [],
+    options: [],
+    startTs: 0, elapsed: 0, timerId: null,
+    finished: false
+  };
+
+  /* ---------------- best record ---------------- */
+  function readBest(){
+    try{
+      var raw = localStorage.getItem(BEST_KEY);
+      if (!raw) return null;
+      var b = JSON.parse(raw);
+      if (b && typeof b.correct === 'number' && typeof b.total === 'number' && typeof b.score === 'number') return b;
+    }catch(e){}
+    return null;
+  }
+  function writeBest(b){
+    try{ localStorage.setItem(BEST_KEY, JSON.stringify(b)); }catch(e){}
+  }
+  function renderStartBest(){
+    var b = readBest(), wrap = $('startBest'), box = $('startBestWrap');
+    if (!b){ wrap.hidden = true; return; }
+    wrap.hidden = false;
+    wrap.innerHTML = '최고 기록 <b>' + b.correct + ' / ' + b.total + '</b> · ' + b.score + '점';
+  }
+
+  /* ---------------- screens ---------------- */
+  function showScreen(id){
+    var scr = document.querySelectorAll('.screen');
+    for (var i = 0; i < scr.length; i++) scr[i].classList.remove('active');
+    $(id).classList.add('active');
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------------- timer ---------------- */
+  function startTimer(){
+    stopTimer();
+    state.startTs = Date.now();
+    state.elapsed = 0;
+    $('timerNum').textContent = '00:00';
+    state.timerId = setInterval(function(){
+      state.elapsed = Math.floor((Date.now() - state.startTs) / 1000);
+      $('timerNum').textContent = fmtTime(state.elapsed);
+    }, 500);
+  }
+  function stopTimer(){
+    if (state.timerId){ clearInterval(state.timerId); state.timerId = null; }
+  }
+
+  /* ---------------- game flow ---------------- */
+  function startQuiz(){
+    state.idx = 0; state.correct = 0; state.locked = false; state.answers = [];
+    state.finished = false;
+    startTimer();
+    showScreen('screenGame');
+    renderQuestion();
+  }
+
+  function buildOptions(q){
+    if (q.type === 'ox'){
+      return [
+        { t: 'O (맞아요)', ok: q.answer === true, mark: 'O', label: '맞아요', why: q.answer === true ? '' : q.whyWrong, note: q.answer === true ? '' : q.wrongNote },
+        { t: 'X (아니에요)', ok: q.answer === false, mark: 'X', label: '아니에요', why: q.answer === false ? '' : q.whyWrong, note: q.answer === false ? '' : q.wrongNote }
+      ];
+    }
+    return shuffle(q.options);
+  }
+
+  function whyHtml(text){
+    var s = esc(text || '');
+    return s.replace(/^([^—]{1,48}) — /, '<b>$1</b> — ');
+  }
+  var WHY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#5E1717"/><path d="M8.2 8.2 l7.6 7.6 M15.8 8.2 l-7.6 7.6" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></svg>';
+
+  function monthLabel(q){
+    return q.month + ' · ' + q.topic;
+  }
+
+  function renderQuestion(){
+    var q = QUIZ[state.idx];
+    state.locked = false;
+    state.options = buildOptions(q);
+
+    $('roundNow').textContent = String(state.idx + 1);
+    $('scoreNow').textContent = String(state.correct);
+    $('gaugeFill').style.width = (state.idx / TOTAL * 100) + '%';
+
+    $('qMonth').textContent = monthLabel(q);
+    $('qType').textContent = (q.type === 'ox' ? 'O/X' : '4지선다');
+    $('qText').textContent = q.q;
+
+    var box = $('options');
+    box.innerHTML = '';
+    box.className = 'options' + (q.type === 'ox' ? ' ox' : '');
+
+    for (var i = 0; i < state.options.length; i++){
+      (function(i){
+        var opt = state.options[i];
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'opt' + (q.type === 'ox' ? ' opt-ox' : '');
+        b.setAttribute('data-i', String(i));
+        if (q.type === 'ox') b.setAttribute('data-mark', opt.mark);
+        b.setAttribute('aria-label', (q.type === 'ox' ? opt.mark + ' ' + opt.label : (i + 1) + '번 ' + opt.t));
+        if (q.type === 'ox'){
+          b.innerHTML = '<span class="ox-mark">' + opt.mark + '</span><span class="ox-label">' + opt.label + '</span>';
+        } else {
+          b.innerHTML = '<span class="opt-num">' + (i + 1) + '</span><span class="opt-txt">' + esc(opt.t) + '</span>';
+        }
+        b.addEventListener('click', function(){ pick(i); });
+        box.appendChild(b);
+      })(i);
+    }
+
+    var fb = $('feedback');
+    fb.hidden = true;
+    fb.innerHTML = '';
+    $('srStatus').textContent = q.month + ' ' + q.topic + ' 문제 ' + (state.idx + 1) + '번. ' + q.q;
+  }
+
+  function pick(i){
+    if (state.locked) return;
+    state.locked = true;
+    var q = QUIZ[state.idx];
+    var picked = state.options[i];
+    var isOk = !!picked.ok;
+    if (isOk) state.correct++;
+
+    var btns = $('options').querySelectorAll('.opt');
+    for (var k = 0; k < btns.length; k++){
+      var b = btns[k], o = state.options[k];
+      b.disabled = true;
+      if (o.ok){
+        b.classList.add('correct');
+        b.appendChild(el('span', 'opt-flag', '정답'));
+      } else if (k === i){
+        b.classList.add('wrong');
+        b.appendChild(el('span', 'opt-flag mine', '내 선택'));
+      } else {
+        b.classList.add('dim');
+      }
+    }
+
+    var correctOpt = null;
+    for (var c = 0; c < state.options.length; c++) if (state.options[c].ok){ correctOpt = state.options[c]; break; }
+
+    var pickedWhy = picked.ok ? '' : (picked.why || '');
+
+    state.answers.push({
+      qi: state.idx, ok: isOk,
+      pickedText: picked.t, pickedNote: picked.note || '', pickedWhy: pickedWhy,
+      correctText: correctOpt.t
+    });
+
+    $('scoreNow').textContent = String(state.correct);
+    $('gaugeFill').style.width = ((state.idx + 1) / TOTAL * 100) + '%';
+
+    renderFeedback(q, picked, isOk, correctOpt, pickedWhy);
+    $('srStatus').textContent = (isOk ? '정답이에요. ' : '아쉬워요. 왜 틀렸나면 ' + pickedWhy + ' 정답은 ' + correctOpt.t + '. ') + q.evidence;
+  }
+
+  function renderFeedback(q, picked, isOk, correctOpt, pickedWhy){
+    var fb = $('feedback');
+    var html = '';
+    html += '<div class="fb-head">';
+    if (isOk){
+      html += '<span class="fb-badge ok"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#1B6B4D"/><path d="M7.5 12.4 l3 3 l6 -6.4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>정답이에요!</span>';
+    } else {
+      html += '<span class="fb-badge miss"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#9B2C2C"/><path d="M8.2 8.2 l7.6 7.6 M15.8 8.2 l-7.6 7.6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>아쉬워요!</span>';
+    }
+    html += '<span class="fb-note">' + esc(monthLabel(q)) + '</span></div>';
+
+    if (!isOk){
+      html += '<div class="why-card" id="whyCard" role="note" aria-label="왜 틀렸나요">';
+      html += '<div class="why-head"><span class="why-badge">' + WHY_ICON + '왜 틀렸나요?</span></div>';
+      html += '<p class="why-picked"><span class="lab">내가 고른 답</span><span class="xmark" aria-hidden="true">✕</span><span>' + esc(picked.t) + '</span></p>';
+      if (picked.note) html += '<p class="why-text" style="font-size:12.4px;color:#7A2020;"><b>한 줄 요약</b> · ' + esc(picked.note) + '</p>';
+      html += '<p class="why-text" id="whyText">' + whyHtml(pickedWhy) + '</p>';
+      html += '</div>';
+      html += '<div class="fb-row answer"><span class="lab">정답</span><p>' + esc(correctOpt.t) + '</p></div>';
+    } else {
+      html += '<div class="fb-row answer"><span class="lab">정답</span><p>' + esc(correctOpt.t) + '</p></div>';
+      var alts = [];
+      for (var a = 0; a < state.options.length; a++) if (!state.options[a].ok) alts.push({ o: state.options[a], n: a + 1 });
+      if (alts.length){
+        html += '<button type="button" class="why-toggle" id="btnWhyToggle" aria-expanded="false" aria-controls="altPanel"><span>다른 보기는 왜 틀렸을까요?</span><span class="cnt">오답 ' + alts.length + '개</span><span class="caret" aria-hidden="true">▼</span></button>';
+        html += '<div class="alt-panel" id="altPanel" hidden>';
+        for (var b = 0; b < alts.length; b++){
+          var ao = alts[b].o;
+          var aw = ao.why || '';
+          html += '<div class="alt-item"><p class="alt-opt"><span class="num">' + (q.type === 'ox' ? ao.mark : alts[b].n) + '</span><span>' + esc(ao.t) + '</span></p><p class="alt-why">' + whyHtml(aw) + '</p></div>';
+        }
+        html += '</div>';
+      }
+    }
+    html += '<div class="fb-row ev"><span class="lab">근거 · 기준</span><p>' + esc(q.evidence) + '</p></div>';
+    html += '<div class="fb-row ca"><span class="lab">주의점</span><p>' + esc(q.caution) + '</p></div>';
+    html += '<div class="fb-row tip"><span class="lab">현장 팁</span><p>' + esc(q.tip) + '</p></div>';
+    html += '<button class="btn btn-primary btn-next" id="btnNext" type="button">' + (state.idx === TOTAL - 1 ? '결과 보기' : '다음 문제') + '</button>';
+    fb.innerHTML = html;
+    fb.hidden = false;
+    $('btnNext').addEventListener('click', nextQuestion);
+    var tg = $('btnWhyToggle');
+    if (tg) tg.addEventListener('click', function(){
+      var open = tg.getAttribute('aria-expanded') === 'true';
+      tg.setAttribute('aria-expanded', open ? 'false' : 'true');
+      $('altPanel').hidden = open;
+    });
+
+    setTimeout(function(){
+      try{ fb.scrollIntoView({ behavior: 'smooth', block: 'start' }); }catch(e){ fb.scrollIntoView(); }
+    }, 70);
+  }
+
+  function nextQuestion(){
+    if (!state.locked) return;
+    if (state.idx < TOTAL - 1){
+      state.idx++;
+      renderQuestion();
+      window.scrollTo(0, 0);
+    } else {
+      finishQuiz();
+    }
+  }
+
+  function gradeFor(correct){
+    if (correct === TOTAL) return { key: 'grand', title: '대상', line: '12문항 모두 정답! 2027 한 해 매장 기본기를 완벽하게 마스터했어요.' };
+    if (correct >= 10) return { key: 'best', title: '최우수', line: '10문항 이상 정답! 틀린 문항만 복습하면 대상도 문제없어요.' };
+    if (correct >= 8) return { key: 'good', title: '우수', line: '핵심은 잘 잡았어요. 오답 복습 카드로 마무리해요.' };
+    return { key: 'pass', title: '수료', line: '한 해를 돌아본 것만으로 큰 걸음이에요. 1년 핵심 요약 카드로 다시 한번 챙겨요.' };
+  }
+
+  function starCountFor(correct){
+    if (correct === TOTAL) return 5;
+    if (correct >= 10) return 4;
+    if (correct >= 8) return 3;
+    if (correct >= 5) return 2;
+    return 1;
+  }
+
+  function finishQuiz(){
+    stopTimer();
+    state.elapsed = Math.floor((Date.now() - state.startTs) / 1000);
+    state.finished = true;
+
+    var correct = state.correct;
+    var pct = Math.round(correct / TOTAL * 100);
+    var g = gradeFor(correct);
+
+    $('resScore').textContent = String(pct);
+    $('resScore').classList.toggle('long', String(pct).length >= 3);
+    $('resRank').textContent = g.title;
+    $('resLine').textContent = g.line;
+    $('resCountTop').textContent = correct + ' / ' + TOTAL;
+    $('sumCorrect').innerHTML = correct + '<small> / ' + TOTAL + '</small>';
+    $('sumWrong').innerHTML = (TOTAL - correct) + '<small> 개</small>';
+    $('sumTime').textContent = fmtTime(state.elapsed);
+    $('awardGrade').textContent = '등급 · ' + g.title;
+    $('awardDate').textContent = todayStr();
+
+    var stars = starCountFor(correct);
+    var starEls = $('awStars').querySelectorAll('.aw-star');
+    for (var s = 0; s < starEls.length; s++) starEls[s].classList.toggle('off', s >= stars);
+
+    var best = readBest();
+    var isNew = !best || correct > best.correct || (correct === best.correct && state.elapsed < (best.seconds || 999999));
+    if (isNew){
+      best = { correct: correct, total: TOTAL, score: pct, seconds: state.elapsed, date: todayStr() };
+      writeBest(best);
+    }
+    var bestEl = $('resBest');
+    if (isNew){
+      bestEl.className = 'res-best new';
+      bestEl.innerHTML = '새 최고 기록! ' + best.correct + ' / ' + best.total + ' · ' + best.score + '점<span class="new-badge">NEW</span>';
+    } else {
+      bestEl.className = 'res-best';
+      bestEl.textContent = '최고 기록 ' + best.correct + ' / ' + best.total + ' · ' + best.score + '점';
+    }
+
+    renderReview();
+    showScreen('screenResult');
+  }
+
+  function renderReview(){
+    var list = $('reviewList');
+    list.innerHTML = '';
+    var wrongs = [];
+    for (var i = 0; i < state.answers.length; i++) if (!state.answers[i].ok) wrongs.push(state.answers[i]);
+
+    if (!wrongs.length){
+      var p = el('div', 'rev-perfect');
+      p.innerHTML = '<b>복습할 오답이 없어요!</b>' + TOTAL + '문항 만점을 축하해요. 2027 한 해 매장 기본기도 오늘 배운 그대로 지켜 주세요!';
+      list.appendChild(p);
+      return;
+    }
+
+    for (var w = 0; w < wrongs.length; w++){
+      (function(a){
+        var q = QUIZ[a.qi];
+        var card = el('div', 'rev-card');
+        var html = '';
+        html += '<div class="rev-top"><span class="rev-num">Q' + (a.qi + 1) + '</span><span class="rev-month">' + esc(monthLabel(q)) + '</span><span class="rev-tag">' + (q.type === 'ox' ? 'O/X' : '4지선다') + '</span></div>';
+        html += '<p class="rev-quote">' + esc(q.q) + '</p>';
+        html += '<div class="rev-row picked"><span class="lab">내가 고른 답</span><p>' + esc(a.pickedText) + '</p></div>';
+        html += '<div class="rev-why"><span class="why-badge">' + WHY_ICON + '왜 틀렸나요?</span><p>' + whyHtml(a.pickedWhy) + '</p></div>';
+        html += '<div class="rev-row answer"><span class="lab">정답</span><p>' + esc(a.correctText) + '</p></div>';
+        html += '<div class="rev-row ev"><span class="lab">근거 · 기준</span><p>' + esc(q.evidence) + '</p></div>';
+        html += '<div class="rev-row ca"><span class="lab">주의점</span><p>' + esc(q.caution) + '</p></div>';
+        html += '<div class="rev-row tip"><span class="lab">현장 팁</span><p>' + esc(q.tip) + '</p></div>';
+        card.innerHTML = html;
+        list.appendChild(card);
+      })(wrongs[w]);
+    }
+  }
+
+  /* ---------------- sheet (2027 1년 핵심 요약 카드) ---------------- */
+  var sheetOpen = false;
+
+  function openSheet(){
+    $('sheetBackdrop').hidden = false;
+    sheetOpen = true;
+    document.body.style.overflow = 'hidden';
+    setTimeout(function(){ try{ $('sheetClose').focus(); }catch(e){} }, 40);
+  }
+  function closeSheet(){
+    $('sheetBackdrop').hidden = true;
+    sheetOpen = false;
+    document.body.style.overflow = '';
+  }
+
+  /* ---------------- events ---------------- */
+  $('btnStart').addEventListener('click', startQuiz);
+  $('btnSummaryStart').addEventListener('click', openSheet);
+  $('btnSheetGame').addEventListener('click', openSheet);
+  $('btnResultSheet').addEventListener('click', openSheet);
+
+  $('sheetClose').addEventListener('click', closeSheet);
+  $('sheetBackdrop').addEventListener('click', function(e){ if (e.target === $('sheetBackdrop')) closeSheet(); });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && sheetOpen) closeSheet();
+  });
+
+  $('btnRetry').addEventListener('click', startQuiz);
+  $('btnHome').addEventListener('click', function(){
+    stopTimer();
+    renderStartBest();
+    showScreen('screenStart');
+  });
+
+  /* ---------------- init ---------------- */
+  renderStartBest();
+
+})();
+</script>
+</body>
+</html>
