@@ -845,7 +845,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #2E77
           <li><span class="sc-month">3월</span><div class="sc-body"><p><b>친절 응대</b> — 키오스크 어려운 어르신은 포스 안내·맛 불만은 공감 후 재제조</p></div></li>
           <li><span class="sc-month">4월</span><div class="sc-body"><p><b>냉장고 온도 점검</b> — 냉장 0~10℃ · 냉동 -18℃ 이하 · 온도계 정기 확인</p></div></li>
           <li><span class="sc-month">5월</span><div class="sc-body"><p><b>휘핑</b> — 냉장 보관 · 개봉 후 당일 포함 3일 · 노즐 바로 세척</p></div></li>
-          <li><span class="sc-month">6월</span><div class="sc-body"><p><b>위생 점검</b> — 당일 포함! 레몬·자몽→12/26 · 연유·퓨레·밀크티 냉장 · 꿀 상온 · 베리 3종 분리</p></div></li>
+          <li><span class="sc-month">6월</span><div class="sc-body"><p><b>위생 점검</b> — 당일 포함! 레몬·자몽→<span id="sc-lemon-until"></span> · 연유·퓨레·밀크티 냉장 · 꿀 상온 · 베리 3종 분리</p></div></li>
           <li><span class="sc-month">7월</span><div class="sc-body"><p><b>장마 대비</b> — 어닝 접기·우산꽂이·바닥 물기·제습 ON·누수 확인·전선 점검</p></div></li>
           <li><span class="sc-month">8월</span><div class="sc-body"><p><b>제빙기 청소</b> — 1·2판째 얼음은 버리고 3번째부터 사용 · 냉판 덮개는 살살</p></div></li>
           <li><span class="sc-month">9월</span><div class="sc-body"><p><b>연휴 문 단속</b> — 출입문·뒷문 이중 잠금·창문 확인·불필요 전원 차단(냉장·냉동 유지)·시재 보관</p></div></li>
@@ -925,11 +925,11 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #2E77
     },
     {
       month: '5월', topic: '휘핑', type: 'choice',
-      q: '12/24에 개봉한 휘핑크림의 보관과 사용기한으로 가장 알맞은 것은?',
+      q: `${relDate(0)}에 개봉한 휘핑크림의 보관과 사용기한으로 가장 알맞은 것은?`,
       options: [
-        { t: '냉장 보관하고, 개봉일이 1일째라 오늘 포함 3일인 12/26까지 사용한다', ok: true },
+        { t: `냉장 보관하고, 개봉일이 1일째라 오늘 포함 3일인 ${relDate(2)}까지 사용한다`, ok: true },
         { t: '냉동 보관하면 기한이 없어 오래 써도 된다', note: '휘핑크림은 냉장 보관이 원칙!', why: '휘핑크림은 냉장 보관이 원칙이에요. 냉동하면 분리·변질될 수 있으니 냉장(0~10℃)에서 개봉 후 3일 안에 사용하세요.' },
-        { t: '냉장 보관하되 오늘을 빼고 3일이라 12/27까지 사용한다', note: '안전보관일은 당일 포함! 12/26까지예요.', why: '안전보관일은 ‘당일 포함’이에요. 개봉일(12/24)이 1일째라 3일째인 12/26까지가 소비기한이에요. 하루 차이로 헷갈리기 쉬우니 주의하세요.' },
+        { t: `냉장 보관하되 오늘을 빼고 3일이라 ${relDate(3)}까지 사용한다`, note: `안전보관일은 당일 포함! ${relDate(2)}까지예요.`, why: `안전보관일은 ‘당일 포함’이에요. 개봉일(${relDate(0)})이 1일째라 3일째인 ${relDate(2)}까지가 소비기한이에요. 하루 차이로 헷갈리기 쉬우니 주의하세요.` },
         { t: '상온에 두고 사용 직전에 흔들어 쓴다', note: '휘핑크림은 냉장 보관!', why: '휘핑크림은 냉장 보관이 원칙이에요. 상온에 두면 급격히 상할 수 있고, 변질된 것은 즉시 폐기해야 해요. 사용 후 남은 휘핑크림은 깨끗하게 밀봉해 냉장 보관하세요.' }
       ],
       evidence: '휘핑크림 — 냉장 보관(0~10℃) · 개봉 후 안전보관일 3일(당일 포함). 변질 시 즉시 폐기.',
@@ -938,14 +938,14 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #2E77
     },
     {
       month: '6월', topic: '위생 점검', type: 'choice',
-      q: '오늘(12/24) 기준으로 정리한 식자재 관리, 옳은 것은?',
+      q: `오늘(${relDate(0)}) 기준으로 정리한 식자재 관리, 옳은 것은?`,
       options: [
-        { t: '레몬·자몽 슬라이스는 오늘 만들면 12/26까지(당일 포함 3일) 사용하고, 꿀은 상온 보관한다', ok: true },
-        { t: '레몬·자몽 슬라이스는 오늘 만들면 12/27까지(오늘 제외 3일) 사용한다', note: '당일 포함 3일 → 12/26까지!', why: '안전보관일은 ‘당일 포함’이에요. 12/24가 1일째라 12/26까지가 소비기한이에요. 하루 차이로 기한을 착각하기 쉬워요.' },
+        { t: `레몬·자몽 슬라이스는 오늘 만들면 ${relDate(2)}까지(당일 포함 3일) 사용하고, 꿀은 상온 보관한다`, ok: true },
+        { t: `레몬·자몽 슬라이스는 오늘 만들면 ${relDate(3)}까지(오늘 제외 3일) 사용한다`, note: `당일 포함 3일 → ${relDate(2)}까지!`, why: `안전보관일은 ‘당일 포함’이에요. ${relDate(0)}가 1일째라 ${relDate(2)}까지가 소비기한이에요. 하루 차이로 기한을 착각하기 쉬워요.` },
         { t: '유자청은 소분해 냉동 보관하고, 연유는 상온에 둔다', note: '유자청은 원용기 바로 사용, 연유는 냉장!', why: '유자청은 소분하지 않고 원용기에서 바로 사용하는 품목이에요. 연유는 냉장 보관이에요. 유자청을 덜 때는 물기 없는 마른 수저를 써요.' },
         { t: '꿀은 냉장 보관이 원칙이고, 레몬퓨레·자몽퓨레·밀크티베이스는 상온 보관한다', note: '꿀은 상온, 퓨레·밀크티베이스는 냉장이에요!', why: '꿀은 상온(15~25℃) 보관이 원칙이에요. 반대로 레몬퓨레·자몽퓨레·밀크티베이스는 냉장 보관이에요. 헷갈리는 매장이 많은 항목이에요.' }
       ],
-      evidence: '6월 식자재 기준 — 당일 포함 계산(레몬·자몽 12/24→12/26), 유자청 원용기 바로 사용, 연유·레몬퓨레·자몽퓨레·밀크티베이스 냉장, 꿀 상온, 베리 3종(딸기·트리플 믹스베리·레드커런트) 분리.',
+      evidence: `6월 식자재 기준 — 당일 포함 계산(레몬·자몽 ${relDate(0)}→${relDate(2)}), 유자청 원용기 바로 사용, 연유·레몬퓨레·자몽퓨레·밀크티베이스 냉장, 꿀 상온, 베리 3종(딸기·트리플 믹스베리·레드커런트) 분리.`,
       caution: '유자청 통에 물기 묻은 수저를 넣거나 보관하면 곰팡이가 생길 수 있어요. 항상 깨끗하고 마른 수저로 덜어요.',
       tip: '베리 3종은 서로 다른 품목이에요. 이름을 섞지 말고 각각 라벨을 붙여 냉동 보관하세요.'
     },
@@ -1012,8 +1012,8 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #2E77
       month: '12월', topic: '총정리', type: 'choice',
       q: '1년을 마무리하며 매장 기본기를 점검했습니다. 모두 올바르게 처리한 사람은?',
       options: [
-        { t: '민지: 레몬·자몽 슬라이스는 오늘 만들면 12/26까지 · 스팀 완드는 사용 직후 퍼지와 전용 행주 닦기 · 4시간 근무자는 본인이 명시적으로 요청할 때만 휴게 생략', ok: true },
-        { t: '서준: 레몬·자몽 슬라이스는 12/27까지 · 스팀 완드는 마감 때만 분리 세척 · 4시간 근무는 요청 없이도 휴게 생략', note: '세 가지 모두 틀렸어요.', why: '12/24에 만들면 당일 포함 3일이라 12/26까지예요. 스팀 완드는 사용 직후에도 퍼지·전용 행주 닦기가 필요하고, 4시간 휴게 생략은 근로자의 명시적 요청이 있어야 해요.' },
+        { t: `민지: 레몬·자몽 슬라이스는 오늘 만들면 ${relDate(2)}까지 · 스팀 완드는 사용 직후 퍼지와 전용 행주 닦기 · 4시간 근무자는 본인이 명시적으로 요청할 때만 휴게 생략`, ok: true },
+        { t: `서준: 레몬·자몽 슬라이스는 ${relDate(3)}까지 · 스팀 완드는 마감 때만 분리 세척 · 4시간 근무는 요청 없이도 휴게 생략`, note: '세 가지 모두 틀렸어요.', why: `${relDate(0)}에 만들면 당일 포함 3일이라 ${relDate(2)}까지예요. 스팀 완드는 사용 직후에도 퍼지·전용 행주 닦기가 필요하고, 4시간 휴게 생략은 근로자의 명시적 요청이 있어야 해요.` },
         { t: '하은: 유자청은 냄비에 소분해 냉동 · 꿀은 냉장 · 연유는 상온 보관', note: '세 가지 모두 기준과 반대예요.', why: '유자청은 소분하지 않고 원용기에서 바로 사용하고, 연유는 냉장, 꿀은 상온 보관이에요. 세 가지 모두 기준과 반대예요.' },
         { t: '도윤: 휘핑크림은 냉동 · 청소 후 첫 얼음부터 사용 · 4시간 30분도 요청하면 휴게 생략', note: '세 가지 모두 틀렸어요.', why: '휘핑크림은 냉장 보관(개봉 후 3일), 제빙기는 1·2판째 얼음을 버리고 3번째부터 사용, 4시간 30분은 휴게 선택제 적용 대상이 아니에요.' }
       ],
@@ -1050,6 +1050,21 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #2E77
   function todayStr(){
     var d = new Date();
     return d.getFullYear() + '.' + ('0' + (d.getMonth() + 1)).slice(-2) + '.' + ('0' + d.getDate()).slice(-2);
+  }
+  /* ---------------- 날짜 헬퍼 (매번 오늘 기준으로 자동 갱신) ----------------
+     relDate(offsetDays, fmt): 오늘(로컬/KST) + offsetDays 를 지정 형식으로 반환
+     fmt: 'M/D'(기본) · 'MM/DD' · 'M.D' · 'YYYY-MM-DD' · 'YYYY.MM.DD' */
+  function relDate(offsetDays, fmt){
+    var d = new Date();
+    d.setHours(12, 0, 0, 0);
+    d.setDate(d.getDate() + offsetDays);
+    var y = d.getFullYear(), m = d.getMonth() + 1, day = d.getDate();
+    function p2(n){ return n < 10 ? '0' + n : '' + n; }
+    if (fmt === 'YYYY-MM-DD') return y + '-' + p2(m) + '-' + p2(day);
+    if (fmt === 'YYYY.MM.DD') return y + '.' + p2(m) + '.' + p2(day);
+    if (fmt === 'M.D') return m + '.' + p2(day);
+    if (fmt === 'MM/DD') return p2(m) + '/' + p2(day);
+    return m + '/' + day;
   }
 
   /* ---------------- state ---------------- */
@@ -1405,6 +1420,8 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #2E77
 
   /* ---------------- init ---------------- */
   renderStartBest();
+  var scLemon = document.getElementById('sc-lemon-until');
+  if (scLemon) scLemon.textContent = relDate(2);
 
 })();
 </script>
